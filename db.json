@@ -1,0 +1,19 @@
+{
+  "usuarios": [
+    { "id": 1, "nombre": "Admin Consultorio", "email": "admin@turnosalud.com", "password": "admin123", "rol": "admin" },
+    { "id": 2, "nombre": "Lucía Gómez", "email": "lucia@mail.com", "password": "lucia123", "rol": "user" }
+  ],
+  "especialidades": [
+    { "id": 1, "nombre": "Clínica médica" },
+    { "id": 2, "nombre": "Pediatría" },
+    { "id": 3, "nombre": "Dermatología" }
+  ],
+  "profesionales": [
+    { "id": 1, "nombre": "Dra. Paula Ríos", "matricula": "MP-1021", "consultorio": "Consultorio 1", "especialidadId": 1 },
+    { "id": 2, "nombre": "Dr. Martín Sosa", "matricula": "MP-1187", "consultorio": "Consultorio 2", "especialidadId": 2 },
+    { "id": 3, "nombre": "Dra. Carla Núñez", "matricula": "MP-1342", "consultorio": "Consultorio 3", "especialidadId": 3 }
+  ],
+  "turnos": [
+    { "id": 1, "usuarioId": 2, "profesionalId": 1, "fecha": "2026-11-20", "horaInicio": "09:00", "horaFin": "09:30", "estado": "pendiente", "motivo": "Control general" }
+  ]
+}
