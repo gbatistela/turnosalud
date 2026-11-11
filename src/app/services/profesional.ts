@@ -9,8 +9,6 @@ export class ProfesionalService {
   private http = inject(HttpClient);
   private url = 'http://localhost:3000/profesionales';
   
-
-
   listar() {
     return this.http.get<Profesional[]>(this.url);
 }

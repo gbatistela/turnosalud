@@ -3,11 +3,13 @@ import { Inicio } from './pages/inicio/inicio';
 import { QuienesSomos } from './pages/quienes-somos/quienes-somos';
 import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
 import { ListaProfesionales } from './pages/lista-profesionales/lista-profesionales';
+import { ListaEspecialidades } from './pages/lista-especialidades/lista-especialidades';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'inicio', pathMatch: 'full' },
     { path: 'inicio', component: Inicio },
     { path: 'quienes-somos', component: QuienesSomos },
     {path:'profesionales', component: ListaProfesionales},
+    {path: 'especialidades', component: ListaEspecialidades},
     { path: '**', component: NoEncontrado },
 ];

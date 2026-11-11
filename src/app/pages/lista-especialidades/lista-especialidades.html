@@ -1,0 +1,15 @@
+<section class="container py-5">
+  <h2 class="mb-4">Nuestras Especialidades</h2>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    @for (e of especialidades(); track e.id) {
+      <div class="col">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ e.nombre }}</h5>
+            
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
