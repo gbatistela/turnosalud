@@ -4,6 +4,7 @@ import { QuienesSomos } from './pages/quienes-somos/quienes-somos';
 import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
 import { ListaProfesionales } from './pages/lista-profesionales/lista-profesionales';
 import { ListaEspecialidades } from './pages/lista-especialidades/lista-especialidades';
+import { Login } from './pages/login/login';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -11,5 +12,6 @@ export const routes: Routes = [
     { path: 'quienes-somos', component: QuienesSomos },
     {path:'profesionales', component: ListaProfesionales},
     {path: 'especialidades', component: ListaEspecialidades},
+    {path: 'login', component: Login},
     { path: '**', component: NoEncontrado },
 ];
