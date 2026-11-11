@@ -2,10 +2,12 @@ import { Routes } from '@angular/router';
 import { Inicio } from './pages/inicio/inicio';
 import { QuienesSomos } from './pages/quienes-somos/quienes-somos';
 import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
+import { ListaProfesionales } from './pages/lista-profesionales/lista-profesionales';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'inicio', pathMatch: 'full' },
     { path: 'inicio', component: Inicio },
     { path: 'quienes-somos', component: QuienesSomos },
+    {path:'profesionales', component: ListaProfesionales},
     { path: '**', component: NoEncontrado },
 ];
