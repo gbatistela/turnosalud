@@ -5,6 +5,8 @@ import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
 import { ListaProfesionales } from './pages/lista-profesionales/lista-profesionales';
 import { ListaEspecialidades } from './pages/lista-especialidades/lista-especialidades';
 import { Login } from './pages/login/login';
+import { PanelAdmin } from './pages/panel-admin/panel-admin';
+import { PanelPaciente } from './pages/panel-paciente/panel-paciente';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -13,5 +15,7 @@ export const routes: Routes = [
     {path:'profesionales', component: ListaProfesionales},
     {path: 'especialidades', component: ListaEspecialidades},
     {path: 'login', component: Login},
+    { path: 'admin', component: PanelAdmin },
+    { path: 'paciente', component: PanelPaciente },
     { path: '**', component: NoEncontrado },
 ];
