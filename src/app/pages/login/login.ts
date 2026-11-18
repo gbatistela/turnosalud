@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth';
-import { ConstantPool } from '@angular/compiler';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -12,6 +12,7 @@ import { ConstantPool } from '@angular/compiler';
 export class Login {
 
   private auth = inject(AuthService);
+  private router = inject(Router);
 
   formulario = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
@@ -30,13 +31,20 @@ export class Login {
     
     const { email , password } = this.formulario.value;
 
-    this.auth.login(email!,password!).subscribe(usuarios => {
-      if (usuarios.length === 1) {
-        console.log('Login Correcto',usuarios[0]);
-      } else {
-        console.log('Credenciales incorrectas');
-      }
-  })
+    this.auth.login(email!, password!).subscribe(usuarios => {
+  if (usuarios.length === 1) {
+    this.auth.guardarSesion(usuarios[0]);
+
+    if (usuarios[0].rol === 'admin') {
+      this.router.navigate(['/admin']);
+    } else {
+      this.router.navigate(['/paciente']);
+    }
+  } else {
+    console.log('Credenciales incorrectas');
   }
+});
+
+}
   
 };
