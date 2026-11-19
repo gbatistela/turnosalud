@@ -8,6 +8,7 @@ import { Login } from './pages/login/login';
 import { PanelAdmin } from './pages/panel-admin/panel-admin';
 import { PanelPaciente } from './pages/panel-paciente/panel-paciente';
 import { Registro } from './pages/registro/registro';
+import { ReservarTurno } from './pages/reservar-turno/reservar-turno';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -19,5 +20,6 @@ export const routes: Routes = [
     { path: 'admin', component: PanelAdmin },
     { path: 'paciente', component: PanelPaciente },
     { path: 'registro', component: Registro },
+    {path: 'reservar-turno', component:ReservarTurno},
     { path: '**', component: NoEncontrado },
 ];
