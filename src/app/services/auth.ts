@@ -20,4 +20,8 @@ export class AuthService {
   login(email:string, password:string) {
     return this.http.get<Usuario[]>(`${this.url}?email=${email}&password=${password}`);
   }
+
+  registrar(usuario: Omit<Usuario,'id'>) {
+    return this.http.post<Usuario>(this.url ,usuario);
+  }
 }
