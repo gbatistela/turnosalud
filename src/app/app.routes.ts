@@ -9,6 +9,10 @@ import { PanelAdmin } from './pages/panel-admin/panel-admin';
 import { PanelPaciente } from './pages/panel-paciente/panel-paciente';
 import { Registro } from './pages/registro/registro';
 import { ReservarTurno } from './pages/reservar-turno/reservar-turno';
+import { sesionGuard } from './guards/sesion';
+import { adminGuard } from './guards/admin';
+
+
 
 export const routes: Routes = [
     { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -17,9 +21,9 @@ export const routes: Routes = [
     {path:'profesionales', component: ListaProfesionales},
     {path: 'especialidades', component: ListaEspecialidades},
     {path: 'login', component: Login},
-    { path: 'admin', component: PanelAdmin },
-    { path: 'paciente', component: PanelPaciente },
     { path: 'registro', component: Registro },
-    {path: 'reservar-turno', component:ReservarTurno},
+    { path: 'paciente', component: PanelPaciente, canActivate: [sesionGuard] },
+    { path: 'reservar-turno', component: ReservarTurno, canActivate: [sesionGuard] },
+    { path: 'admin', component: PanelAdmin, canActivate: [sesionGuard,adminGuard] },
     { path: '**', component: NoEncontrado },
 ];
