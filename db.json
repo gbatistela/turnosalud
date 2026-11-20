@@ -79,6 +79,16 @@
       "estado": "pendiente",
       "motivo": "quiero nutricionista",
       "id": 2
+    },
+    {
+      "usuarioId": 1,
+      "profesionalId": 4,
+      "fecha": "2027-02-01",
+      "horaInicio": "14:00",
+      "horaFin": "15:02",
+      "estado": "pendiente",
+      "motivo": "consulta sobre mi espalda",
+      "id": 3
     }
   ]
 }

@@ -12,5 +12,12 @@ export class TurnoService {
 
   reservar(turno: Omit<Turno,'id'>) {
     return this.http.post<Turno>(this.url,turno);
+    
   }
+  
+  listarPorUsuario(usuarioId:number) {
+    return this.http.get<Turno[]>(`${this.url}?usuarioId=${usuarioId}`);
+    
+  }
+
 }
