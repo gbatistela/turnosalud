@@ -20,4 +20,8 @@ export class TurnoService {
     
   }
 
+  listarTurnos() {
+    return this.http.get<Turno[]>(this.url)
+  }
+
 }
