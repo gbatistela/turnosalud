@@ -1,8 +1,10 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormGroup,FormControl,Validators,ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TurnoService } from '../../services/turno';
 import { AuthService } from '../../services/auth';
+import { ProfesionalService } from '../../services/profesional';
+import { Profesional } from '../../models/profesionales';
 
 @Component({
   selector: 'app-reservar-turno',
@@ -10,11 +12,19 @@ import { AuthService } from '../../services/auth';
   templateUrl: './reservar-turno.html',
   styleUrl: './reservar-turno.css',
 })
-export class ReservarTurno {
+export class ReservarTurno implements OnInit {
 
   private turno = inject(TurnoService);
   private router = inject(Router);
   private auth = inject(AuthService);
+  private profesionalService = inject(ProfesionalService);
+
+  profesionales = signal<Profesional[]>([]);
+
+  ngOnInit() {
+    this.profesionalService.listar().subscribe(lista => this.profesionales.set(lista));
+  }
+
 
   formulario = new FormGroup({
     profesionalId: new FormControl('', [Validators.required]),
