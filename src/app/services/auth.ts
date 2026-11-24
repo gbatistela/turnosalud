@@ -33,4 +33,8 @@ export class AuthService {
   registrar(usuario: Omit<Usuario,'id'>) {
     return this.http.post<Usuario>(this.url ,usuario);
   }
+
+  listarUsuarios() {
+  return this.http.get<Usuario[]>(this.url);
+}
 }
