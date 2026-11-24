@@ -6,13 +6,13 @@
     <div class="mb-3">
       <label class="form-label">Profesional</label>
       <select class="form-select" formControlName="profesionalId">
-        <option value="">Eleji un profesional</option>
+        <option value="">Elegí un profesional</option>
         @for (p of profesionales(); track p.id){
           <option [value]="p.id">{{p.nombre}}</option>
         }
       </select>
       @if (profesionalId.invalid && profesionalId.touched) {
-        <div class="text-danger small">Eleji un profesional.</div>
+        <div class="text-danger small">Elegí un profesional.</div>
       }
     </div>
 
