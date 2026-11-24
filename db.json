@@ -89,6 +89,16 @@
       "estado": "pendiente",
       "motivo": "consulta sobre mi espalda",
       "id": 3
+    },
+    {
+      "usuarioId": 3,
+      "profesionalId": 2,
+      "fecha": "2026-11-24",
+      "horaInicio": "01:13",
+      "horaFin": "06:50",
+      "estado": "pendiente",
+      "motivo": "NECESITO SUBIR DE PESO ",
+      "id": 4
     }
   ]
 }
