@@ -1,19 +1,104 @@
 {
   "usuarios": [
-    { "id": 1, "nombre": "Admin Consultorio", "email": "admin@turnosalud.com", "password": "admin123", "rol": "admin" },
-    { "id": 2, "nombre": "Lucía Gómez", "email": "lucia@mail.com", "password": "lucia123", "rol": "user" }
+    {
+      "id": 1,
+      "nombre": "Admin Consultorio",
+      "email": "admin@turnosalud.com",
+      "password": "admin123",
+      "rol": "admin"
+    },
+    {
+      "id": 2,
+      "nombre": "Lucía Gómez",
+      "email": "lucia@mail.com",
+      "password": "lucia123",
+      "rol": "user"
+    },
+    {
+      "nombre": "Ana",
+      "email": "ana@mail.com",
+      "password": "ana12345",
+      "rol": "user",
+      "id": 3
+    }
   ],
   "especialidades": [
-    { "id": 1, "nombre": "Clínica médica" },
-    { "id": 2, "nombre": "Pediatría" },
-    { "id": 3, "nombre": "Dermatología" }
+    {
+      "id": 1,
+      "nombre": "Clínica médica"
+    },
+    {
+      "id": 2,
+      "nombre": "Pediatría"
+    },
+    {
+      "id": 3,
+      "nombre": "Dermatología"
+    }
   ],
   "profesionales": [
-    { "id": 1, "nombre": "Dra. Paula Ríos", "matricula": "MP-1021", "consultorio": "Consultorio 1", "especialidadId": 1 },
-    { "id": 2, "nombre": "Dr. Martín Sosa", "matricula": "MP-1187", "consultorio": "Consultorio 2", "especialidadId": 2 },
-    { "id": 3, "nombre": "Dra. Carla Núñez", "matricula": "MP-1342", "consultorio": "Consultorio 3", "especialidadId": 3 }
+    {
+      "id": 1,
+      "nombre": "Dra. Paula Ríos",
+      "matricula": "MP-1021",
+      "consultorio": "Consultorio 1",
+      "especialidadId": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Dr. Martín Sosa",
+      "matricula": "MP-1187",
+      "consultorio": "Consultorio 2",
+      "especialidadId": 2
+    },
+    {
+      "id": 3,
+      "nombre": "Dra. Carla Núñez",
+      "matricula": "MP-1342",
+      "consultorio": "Consultorio 3",
+      "especialidadId": 3
+    }
   ],
   "turnos": [
-    { "id": 1, "usuarioId": 2, "profesionalId": 1, "fecha": "2026-11-20", "horaInicio": "09:00", "horaFin": "09:30", "estado": "pendiente", "motivo": "Control general" }
+    {
+      "id": 1,
+      "usuarioId": 2,
+      "profesionalId": 1,
+      "fecha": "2026-11-20",
+      "horaInicio": "09:00",
+      "horaFin": "09:30",
+      "estado": "pendiente",
+      "motivo": "Control general"
+    },
+    {
+      "usuarioId": 3,
+      "profesionalId": 1,
+      "fecha": "2026-12-12",
+      "horaInicio": "14:02",
+      "horaFin": "15:20",
+      "estado": "pendiente",
+      "motivo": "quiero nutricionista",
+      "id": 2
+    },
+    {
+      "usuarioId": 1,
+      "profesionalId": 4,
+      "fecha": "2027-02-01",
+      "horaInicio": "14:00",
+      "horaFin": "15:02",
+      "estado": "pendiente",
+      "motivo": "consulta sobre mi espalda",
+      "id": 3
+    },
+    {
+      "usuarioId": 3,
+      "profesionalId": 2,
+      "fecha": "2026-11-24",
+      "horaInicio": "01:13",
+      "horaFin": "06:50",
+      "estado": "pendiente",
+      "motivo": "NECESITO SUBIR DE PESO ",
+      "id": 4
+    }
   ]
 }

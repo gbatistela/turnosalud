@@ -1,0 +1,37 @@
+<section class="container my-5">
+  <h2 class="mb-4">Todos los turnos</h2>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Paciente</th>
+        <th>Fecha</th>
+        <th>Horario</th>
+        <th>Profesional</th>
+        <th>Estado</th>
+        <th>Motivo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (t of turnos(); track t.id) {
+        <tr>
+          <td>{{ nombreUsuario(t.usuarioId) }}</td>
+          <td>{{ t.fecha }}</td>
+          <td>{{ t.horaInicio }} a {{ t.horaFin }}</td>
+          <td>{{ nombreProfesional(t.profesionalId) }}</td>
+          <td>{{ t.estado }}</td>
+          <td>{{ t.motivo }}</td>
+          <td>
+          <button class="btn btn-success btn-sm me-1" (click)="cambiarEstado(t.id, 'confirmado')">Confirmar</button>
+          <button class="btn btn-danger btn-sm" (click)="cambiarEstado(t.id, 'cancelado')">Cancelar</button>
+        </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="text-center">No hay turnos cargados.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
