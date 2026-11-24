@@ -10,6 +10,7 @@
         <th>Profesional</th>
         <th>Estado</th>
         <th>Motivo</th>
+        <th>Acciones</th>
       </tr>
     </thead>
     <tbody>
@@ -21,10 +22,14 @@
           <td>{{ nombreProfesional(t.profesionalId) }}</td>
           <td>{{ t.estado }}</td>
           <td>{{ t.motivo }}</td>
+          <td>
+          <button class="btn btn-success btn-sm me-1" (click)="cambiarEstado(t.id, 'confirmado')">Confirmar</button>
+          <button class="btn btn-danger btn-sm" (click)="cambiarEstado(t.id, 'cancelado')">Cancelar</button>
+        </td>
         </tr>
       } @empty {
         <tr>
-          <td colspan="6" class="text-center">No hay turnos cargados.</td>
+          <td colspan="7" class="text-center">No hay turnos cargados.</td>
         </tr>
       }
     </tbody>

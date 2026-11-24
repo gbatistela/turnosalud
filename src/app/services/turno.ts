@@ -24,4 +24,8 @@ export class TurnoService {
     return this.http.get<Turno[]>(this.url)
   }
 
+  cambiarEstado(id : number, estado : string) {
+    return this.http.patch<Turno>(`${this.url}/${id}`, { estado });
+  }
+
 }
