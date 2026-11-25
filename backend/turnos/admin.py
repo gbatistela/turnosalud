@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Especialidad, Profesional, Turno
 
-# Register your models here.
+admin.site.register(Especialidad)
+admin.site.register(Profesional)
+admin.site.register(Turno)
