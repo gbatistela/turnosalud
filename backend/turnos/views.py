@@ -27,7 +27,12 @@ class ProfesionalList(APIView):
 
 class TurnosList(APIView):
     def get(self,request):
-        turnos = Turno.objects.all()
+        paciente = request.query_params.get('paciente')
+        if paciente:
+            turnos = Turno.objects.filter(paciente=paciente)
+        else:
+            turnos = Turno.objects.all()
+        
         serializer = TurnoSerializer(turnos,many=True)
         return Response(serializer.data)
     def post(self,request):
@@ -47,7 +52,7 @@ class TurnoDetail(APIView):
         serializer = TurnoSerializer(turno,data=request.data, partial=True)
         if serializer.is_valid():
             serializer.save()
-            return Response(serializer.data, status= HTTP_200_CREATED)
+            return Response(serializer.data, status= status.HTTP_200_CREATED)
         return Response(serializer.errors, status= status.HTTP_400_BAD_REQUEST)
      
      
