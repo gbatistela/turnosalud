@@ -7,7 +7,7 @@ import { Especialidad } from '../models/especialidad';
 })
 export class EspecialidadService {
   private http = inject(HttpClient)
-  private url = 'http://localhost:3000/especialidades';
+  private url = 'http://127.0.0.1:8000/api/v1/especialidades/';
 
   listar(){
     return this.http.get<Especialidad[]>(this.url);
