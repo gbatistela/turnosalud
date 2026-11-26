@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 
 # Create your views here.
 
@@ -37,4 +37,17 @@ class TurnosList(APIView):
             return Response(serializer.data, status= status.HTTP_201_CREATED)
         return Response(serializer.errors, status= status.HTTP_400_BAD_REQUEST)
 
+class TurnoDetail(APIView):
+    def get(self,request,pk):
+        turno = get_object_or_404(Turno, pk=pk)
+        serializer = TurnoSerializer(turno)
+        return Response(serializer.data)
+    def patch(self,request,pk):
+        turno = get_object_or_404(Turno, pk=pk)
+        serializer = TurnoSerializer(turno,data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status= HTTP_200_CREATED)
+        return Response(serializer.errors, status= status.HTTP_400_BAD_REQUEST)
+     
      
