@@ -13,7 +13,7 @@ class EspecialidadSerializer(serializers.ModelSerializer):
 class ProfesionalSerializer(serializers.ModelSerializer):
     class Meta:
         model = Profesional
-        fields = ['id', 'nombre', 'especialidad']
+        fields = ['id', 'nombre','matricula','consultorio', 'especialidad']
 
 class TurnoSerializer(serializers.ModelSerializer):
     class Meta:

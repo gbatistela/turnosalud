@@ -10,6 +10,8 @@ class Especialidad(models.Model):
 
 class Profesional(models.Model):
     nombre = models.CharField(max_length=100)
+    matricula = models.CharField(max_length=100, default='')
+    consultorio = models.CharField(max_length=100, default='')
     especialidad = models.ForeignKey(
         Especialidad,
         on_delete=models.CASCADE,
