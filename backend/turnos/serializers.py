@@ -18,4 +18,4 @@ class ProfesionalSerializer(serializers.ModelSerializer):
 class TurnoSerializer(serializers.ModelSerializer):
     class Meta:
         model = Turno
-        fields = ['id','paciente','profesional','fecha','hora','estado']
+        fields = ['id', 'paciente', 'profesional', 'fecha', 'hora_inicio', 'hora_fin', 'motivo', 'estado']

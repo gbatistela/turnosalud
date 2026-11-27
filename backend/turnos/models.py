@@ -33,8 +33,10 @@ class Turno(models.Model):
         related_name='turnos'
     )
     fecha = models.DateField()
-    hora = models.TimeField()
     estado = models.CharField(max_length=20,default='pendiente')
+    hora_inicio = models.TimeField()
+    hora_fin = models.TimeField()
+    motivo = models.TextField(blank=True, default='')
 
     def __str__(self):
-        return f"{self.fecha} {self.hora} - {self.profesional}"
+        return f"{self.fecha} {self.hora_inicio} - {self.profesional}"
