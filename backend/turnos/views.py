@@ -5,12 +5,14 @@ from django.shortcuts import render, get_object_or_404
 from rest_framework.views import APIView , status
 from rest_framework.response import Response
 
+
 from .models import Especialidad
-from .serializers import EspecialidadSerializer
 from .models import Profesional
-from .serializers import ProfesionalSerializer
 from .models import Turno
-from .serializers import TurnoSerializer
+from .serializers import RegistroSerializer , LoginSerializer, TurnoSerializer, EspecialidadSerializer, ProfesionalSerializer
+from .serializers import User
+from django.contrib.auth import authenticate
+
 
 
 class EspecialidadList(APIView):
@@ -54,5 +56,42 @@ class TurnoDetail(APIView):
             serializer.save()
             return Response(serializer.data, status= status.HTTP_200_CREATED)
         return Response(serializer.errors, status= status.HTTP_400_BAD_REQUEST)
+
+
+def datos_usuario(user):
+    return {
+        'id': user.id,
+        'nombre': user.first_name or user.username,
+        'email': user.email,
+        'rol': 'admin' if user.is_staff else 'user',
+    }
+
+
+class Registro(APIView):
+    def post(self, request):
+        serializer = RegistroSerializer(data=request.data)
+        if serializer.is_valid():
+            user = serializer.save()
+            return Response(datos_usuario(user), status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
      
-     
+class Login(APIView):
+    def post(self,request):
+        serializer = LoginSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        email = serializer.validated_data['email']
+        password = serializer.validated_data['password']
+
+        usuario = User.objects.filter(email=email).first()
+        if usuario is None:
+           return Response({'detail': 'Email o contraseña incorrectos'}, status=status.HTTP_401_UNAUTHORIZED) 
+
+        user = authenticate(username=usuario.username,password=password)
+        if user is None:
+            return Response({'detail': 'Email o contraseña incorrectos'},status=status.HTTP_401_UNAUTHORIZED)
+
+        return Response(datos_usuario(user), status=status.HTTP_200_OK)
+
+        
