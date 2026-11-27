@@ -16,10 +16,10 @@
     <tbody>
       @for (t of turnos(); track t.id) {
         <tr>
-          <td>{{ nombreUsuario(t.usuarioId) }}</td>
+          <td>{{ nombreUsuario(t.paciente_id) }}</td>
           <td>{{ t.fecha }}</td>
-          <td>{{ t.horaInicio }} a {{ t.horaFin }}</td>
-          <td>{{ nombreProfesional(t.profesionalId) }}</td>
+          <td>{{ t.hora_inicio }} a {{ t.hora_fin }}</td>
+          <td>{{ nombreProfesional(t.profesional_id) }}</td>
           <td>{{ t.estado }}</td>
           <td>{{ t.motivo }}</td>
           <td>

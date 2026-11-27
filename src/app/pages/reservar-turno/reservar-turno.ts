@@ -49,11 +49,11 @@ export class ReservarTurno implements OnInit {
       const { profesionalId, fecha, horaInicio, horaFin, motivo } = this.formulario.value;
 
       this.turno.reservar({
-        usuarioId: this.auth.usuarioActual()!.id,
-        profesionalId: Number(profesionalId),
+        paciente_id: this.auth.usuarioActual()!.id,
+        profesional_id: Number(profesionalId),
         fecha: fecha!,
-        horaInicio: horaInicio!,
-        horaFin: horaFin!,
+        hora_inicio: horaInicio!,
+        hora_fin: horaFin!,
         estado: 'pendiente',
         motivo: motivo!,
       }).subscribe(() => {
