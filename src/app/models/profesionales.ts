@@ -3,5 +3,5 @@ export interface Profesional {
   nombre: string;
   matricula: string;
   consultorio: string;
-  especialidadId: number;
+  especialidad_id: number;
 }

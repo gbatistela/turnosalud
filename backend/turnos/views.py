@@ -27,7 +27,7 @@ class ProfesionalList(APIView):
 
 class TurnosList(APIView):
     def get(self,request):
-        paciente = request.query_params.get('paciente')
+        paciente = request.query_params.get('paciente_id')
         if paciente:
             turnos = Turno.objects.filter(paciente=paciente)
         else:

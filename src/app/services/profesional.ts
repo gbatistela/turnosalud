@@ -7,7 +7,7 @@ import { Profesional } from '../models/profesionales';
 })
 export class ProfesionalService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:3000/profesionales';
+  private url = 'http://127.0.0.1:8000/api/v1/profesionales/';
   
   listar() {
     return this.http.get<Profesional[]>(this.url);

@@ -8,7 +8,7 @@ import { Turno } from '../models/turno';
 export class TurnoService {
 
   private http = inject(HttpClient);
-  private url = 'http://localhost:3000/turnos';
+  private url = 'http://127.0.0.1:8000/api/v1/turnos/';
 
   reservar(turno: Omit<Turno,'id'>) {
     return this.http.post<Turno>(this.url,turno);
@@ -16,7 +16,7 @@ export class TurnoService {
   }
   
   listarPorUsuario(usuarioId:number) {
-    return this.http.get<Turno[]>(`${this.url}?usuarioId=${usuarioId}`);
+    return this.http.get<Turno[]>(`${this.url}?paciente_id=${usuarioId}`);
     
   }
 
@@ -25,7 +25,7 @@ export class TurnoService {
   }
 
   cambiarEstado(id : number, estado : string) {
-    return this.http.patch<Turno>(`${this.url}/${id}`, { estado });
+    return this.http.patch<Turno>(`${this.url}${id}/`, { estado });
   }
 
 }
