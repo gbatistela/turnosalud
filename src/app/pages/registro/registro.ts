@@ -38,7 +38,6 @@ export class Registro {
       nombre: nombre!,
       email: email!,
       password:password!,
-      rol: 'user',
     }).subscribe(() => {
       this.router.navigate(['/login']);
     });

@@ -31,19 +31,15 @@ export class Login {
     
     const { email , password } = this.formulario.value;
 
-    this.auth.login(email!, password!).subscribe(usuarios => {
-  if (usuarios.length === 1) {
-    this.auth.guardarSesion(usuarios[0]);
-
-    if (usuarios[0].rol === 'admin') {
-      this.router.navigate(['/admin']);
-    } else {
-      this.router.navigate(['/paciente']);
-    }
-  } else {
-    console.log('Credenciales incorrectas');
-  }
-});
+    this.auth.login(email!, password!).subscribe({
+      next: usuario => {
+        this.auth.guardarSesion(usuario);
+        this.router.navigate([usuario.rol === 'admin' ? '/admin' : '/paciente']);
+      },
+      error: () => {
+        console.log('Credenciales incorrectas');
+      }
+    });
 
 }
   
