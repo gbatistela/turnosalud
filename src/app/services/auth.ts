@@ -6,7 +6,7 @@ import { Usuario } from '../models/usuario';
 @Injectable({ providedIn: 'root',})
 export class AuthService {
   private http = inject(HttpClient);
-  private url = 'http://localhost:3000/usuarios';
+  private url = 'http://127.0.0.1:8000/api/v1/';
   
   usuarioActual = signal<Usuario | null>(this.leerSesion());
 
@@ -27,14 +27,14 @@ export class AuthService {
   }
 
   login(email:string, password:string) {
-    return this.http.get<Usuario[]>(`${this.url}?email=${email}&password=${password}`);
+    return this.http.post<Usuario>(`${this.url}login/`,{email,password});
   }
 
-  registrar(usuario: Omit<Usuario,'id'>) {
-    return this.http.post<Usuario>(this.url ,usuario);
+  registrar(datos:{ nombre: string; email: string; password: string } ) {
+    return this.http.post<Usuario>(`${this.url}registro/`,datos);
   }
 
   listarUsuarios() {
-  return this.http.get<Usuario[]>(this.url);
+  return this.http.get<Usuario[]>(`${this.url}usuarios/`);
 }
 }
