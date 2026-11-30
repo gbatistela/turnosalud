@@ -100,4 +100,14 @@ class UsuarioList(APIView):
         usuarios = User.objects.all()
         datos = [datos_usuario(u) for u in usuarios]
         return Response(datos, status=status.HTTP_200_OK)
+
+class UsuarioDetail(APIView):
+    def patch(self,request,pk):
+        usuario = get_object_or_404(User,pk=pk)
+        rol = request.data.get('rol')
+        if rol not in ('admin','user'):
+            return Response({'detail':'Rol invalido'},status=status.HTTP_400_BAD_REQUEST)
+        usuario.is_staff = (rol =='admin')
+        usuario.save()
+        return Response(datos_usuario(usuario),status=status.HTTP_200_OK)
         
