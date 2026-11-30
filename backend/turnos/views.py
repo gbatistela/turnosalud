@@ -94,4 +94,10 @@ class Login(APIView):
 
         return Response(datos_usuario(user), status=status.HTTP_200_OK)
 
+
+class UsuarioList(APIView):
+    def get(self, request):
+        usuarios = User.objects.all()
+        datos = [datos_usuario(u) for u in usuarios]
+        return Response(datos, status=status.HTTP_200_OK)
         
