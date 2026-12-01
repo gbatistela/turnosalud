@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
+from datetime import datetime, date, timedelta
 from .models import Especialidad
 from .models import Profesional
 from .models import Turno
@@ -33,6 +34,11 @@ class TurnoSerializer(serializers.ModelSerializer):
         model = Turno
         fields = ['id', 'paciente_id', 'profesional_id', 'fecha', 'hora_inicio', 'hora_fin', 'motivo', 'estado']
 
+    class validate(self,data):
+        if 'hora_inicio' not in data or 'hora_fin' not in data:
+            return data
+
+        inicio = datetime.combine(date.today(), data['hora_inicio'])
 
 
 class RegistroSerializer(serializers.Serializer):
