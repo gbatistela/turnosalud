@@ -34,11 +34,26 @@ class TurnoSerializer(serializers.ModelSerializer):
         model = Turno
         fields = ['id', 'paciente_id', 'profesional_id', 'fecha', 'hora_inicio', 'hora_fin', 'motivo', 'estado']
 
-    class validate(self,data):
-        if 'hora_inicio' not in data or 'hora_fin' not in data:
+    def validate(self,data):
+        if 'hora_inicio' not in data or 'hora_fin' not in data or 'profesional' not in data:
             return data
 
         inicio = datetime.combine(date.today(), data['hora_inicio'])
+        fin = datetime.combine(date.today(), data['hora_fin'])
+
+        if fin - inicio != timedelta(hours=1):
+            raise serializers.ValidationError('El turno debe durar exactamente 1 hora.')
+
+        profesional = data['profesional']
+
+        if data['hora_inicio'] < profesional.atencion_desde or data['hora_fin'] > profesional.atencion_hasta:
+            raise serializers.ValidationError(
+                 f'El profesional atiende de {profesional.atencion_desde:%H:%M} a {profesional.atencion_hasta:%H:%M}.'
+            )
+
+        return data
+
+
 
 
 class RegistroSerializer(serializers.Serializer):
