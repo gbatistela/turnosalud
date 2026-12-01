@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component,computed , inject, OnInit, signal } from '@angular/core';
 import { TurnoService } from '../../services/turno';
 import { Turno } from '../../models/turno';
 import { ProfesionalService } from '../../services/profesional';
@@ -23,11 +23,18 @@ export class PanelAdmin implements OnInit{
   profesionales = signal<Profesional[]>([]);
   usuarios = signal<Usuario[]>([]);
 
+  totalTurnos = computed(() => this.turnos().length)
+  turnosPendientes =  computed(() => this.turnos().filter(t => t.estado === 'pendiente').length);
+  turnosConfirmados = computed(() => this.turnos().filter(t => t.estado === 'confirmado').length);
+  totalPacientes = computed(() => this.usuarios().filter(u => u.rol === 'user').length);
+    
+
+
   ngOnInit() {
 
     this.turnoService.listarTurnos().subscribe(lista => this.turnos.set(lista));
     this.profesionalService.listar().subscribe(lista => this.profesionales.set(lista));  
-    this.auth.listarUsuarios().subscribe(() => this.cargarUsuarios());
+    this.cargarUsuarios();
 
     }
 

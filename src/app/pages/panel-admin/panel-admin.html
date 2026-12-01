@@ -1,4 +1,39 @@
 <section class="container my-5">
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3>{{ totalTurnos() }}</h3>
+          <p class="mb-0">Turnos totales</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3>{{ turnosPendientes() }}</h3>
+          <p class="mb-0">Turnos Pendientes</p>
+        </div>
+      </div>
+    </div>
+        <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3>{{ turnosConfirmados() }}</h3>
+          <p class="mb-0">Turnos Confirmados</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3>{{ totalPacientes() }}</h3>
+          <p class="mb-0">Total Pacientes</p>
+        </div>
+      </div>
+    </div>
+    
+  </div>
   <h2 class="mb-4">Todos los turnos</h2>
 
   <table class="table">
@@ -56,4 +91,5 @@
       }
     </tbody>
   </table>
+    
 </section>
