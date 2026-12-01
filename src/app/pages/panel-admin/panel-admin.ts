@@ -27,12 +27,16 @@ export class PanelAdmin implements OnInit{
 
     this.turnoService.listarTurnos().subscribe(lista => this.turnos.set(lista));
     this.profesionalService.listar().subscribe(lista => this.profesionales.set(lista));  
-    this.auth.listarUsuarios().subscribe(lista => this.usuarios.set(lista));
+    this.auth.listarUsuarios().subscribe(() => this.cargarUsuarios());
 
     }
 
     cargarTurnos() {
       this.turnoService.listarTurnos().subscribe(lista => this.turnos.set(lista));
+    }
+
+    cargarUsuarios(){
+      this.auth.listarUsuarios().subscribe(lista => this.usuarios.set(lista));
     }
 
     nombreProfesional(id: number): string {
@@ -47,6 +51,9 @@ export class PanelAdmin implements OnInit{
       this.turnoService.cambiarEstado(id,estado).subscribe(() => this.cargarTurnos());
     }
 
+    cambiarRol(id : number, rol : string) {
+      this.auth.cambiarRol(id,rol).subscribe(() => this.cargarUsuarios());
+    }
 
     
   }

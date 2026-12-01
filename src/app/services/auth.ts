@@ -37,4 +37,8 @@ export class AuthService {
   listarUsuarios() {
   return this.http.get<Usuario[]>(`${this.url}usuarios/`);
 }
+
+  cambiarRol(id: number, rol: string) {
+    return this.http.patch<Usuario>(`${this.url}usuarios/${id}/`, { rol });
+  }
 }
