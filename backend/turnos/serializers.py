@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
+from datetime import datetime, date, timedelta
 from .models import Especialidad
 from .models import Profesional
 from .models import Turno
@@ -21,6 +22,9 @@ class ProfesionalSerializer(serializers.ModelSerializer):
         model = Profesional
         fields = ['id', 'nombre', 'matricula', 'consultorio', 'especialidad_id']
 
+
+
+
 class TurnoSerializer(serializers.ModelSerializer):
     paciente_id = serializers.PrimaryKeyRelatedField(
         source='paciente', queryset=User.objects.all()
@@ -28,10 +32,41 @@ class TurnoSerializer(serializers.ModelSerializer):
     profesional_id = serializers.PrimaryKeyRelatedField(
         source='profesional', queryset=Profesional.objects.all()
     )
+    hora_fin = serializers.TimeField(read_only=True)
 
     class Meta:
         model = Turno
         fields = ['id', 'paciente_id', 'profesional_id', 'fecha', 'hora_inicio', 'hora_fin', 'motivo', 'estado']
+
+    def validate(self,data):
+        if 'hora_inicio' not in data or 'profesional' not in data:
+            return data
+
+        profesional = data['profesional']
+        inicio = datetime.combine(date.today(), data['hora_inicio'])
+        fin = inicio + timedelta(hours=1)
+        desde = datetime.combine(date.today(),profesional.atencion_desde)
+        hasta = datetime.combine(date.today(),profesional.atencion_hasta)
+
+        if inicio < desde or fin > hasta:
+            raise serializers.ValidationError(
+                f'El profesional atiende de {profesional.atencion_desde:%H:%M} a {profesional.atencion_hasta:%H:%M}.'
+            )
+
+        ocupado = Turno.objects.filter(
+            profesional = profesional,
+            fecha = data['fecha'],
+            hora_inicio = data['hora_inicio'],
+        
+            ).exclude(estado='cancelado').exists()
+        if ocupado:
+            raise serializers.ValidationError('Ese horario ya está ocupado.')
+
+        data['hora_fin'] = fin.time()
+
+        return data
+    
+
 
 
 
