@@ -20,9 +20,21 @@ export class ReservarTurno implements OnInit {
   private profesionalService = inject(ProfesionalService);
 
   profesionales = signal<Profesional[]>([]);
+  horariosLibres = signal<string[]>([]);
+
+
 
   ngOnInit() {
     this.profesionalService.listar().subscribe(lista => this.profesionales.set(lista));
+  }
+
+  cargarHorarios() {
+    const {profesionalId,fecha} = this.formulario.value;
+    if (!profesionalId || !fecha) {
+      return;
+    }
+    this.profesionalService.disponibilidad(Number(profesionalId),fecha)
+    .subscribe(lista => this.horariosLibres.set(lista));
   }
 
 
@@ -30,14 +42,12 @@ export class ReservarTurno implements OnInit {
     profesionalId: new FormControl('', [Validators.required]),
     fecha: new FormControl('', [Validators.required]),
     horaInicio: new FormControl('', [Validators.required]),
-    horaFin: new FormControl('', [Validators.required]),
     motivo: new FormControl('', [Validators.required]),
     });
 
     get profesionalId() { return this.formulario.controls.profesionalId; }
     get fecha() { return this.formulario.controls.fecha; }
     get horaInicio() { return this.formulario.controls.horaInicio; }
-    get horaFin() { return this.formulario.controls.horaFin; }
     get motivo() { return this.formulario.controls.motivo; }
 
     enviar() {
@@ -46,18 +56,18 @@ export class ReservarTurno implements OnInit {
         return;
       }
 
-      const { profesionalId, fecha, horaInicio, horaFin, motivo } = this.formulario.value;
+      const { profesionalId, fecha, horaInicio, motivo } = this.formulario.value;
 
       this.turno.reservar({
         paciente_id: this.auth.usuarioActual()!.id,
         profesional_id: Number(profesionalId),
         fecha: fecha!,
         hora_inicio: horaInicio!,
-        hora_fin: horaFin!,
         estado: 'pendiente',
         motivo: motivo!,
-      }).subscribe(() => {
-        this.router.navigate(['/paciente']);
+      }).subscribe({ 
+        next: () => this.router.navigate(['/paciente']),
+        error: (err) => console.log(err.error),
       });
     }
 
