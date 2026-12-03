@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import EspecialidadList, ProfesionalList, TurnosList, TurnoDetail, Registro, Login, UsuarioList, UsuarioDetail
+from .views import EspecialidadList, ProfesionalList, TurnosList, TurnoDetail, Registro, Login, UsuarioList, UsuarioDetail, Disponibilidad
 
 urlpatterns = [
     path('especialidades/', EspecialidadList.as_view()),
@@ -10,4 +10,5 @@ urlpatterns = [
     path('login/', Login.as_view()),
     path('usuarios/', UsuarioList.as_view()),
     path('usuarios/<int:pk>/', UsuarioDetail.as_view()),
+    path('profesionales/<int:pk>/disponibilidad/', Disponibilidad.as_view()),
 ]

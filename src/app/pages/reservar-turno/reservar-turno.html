@@ -5,7 +5,7 @@
 
     <div class="mb-3">
       <label class="form-label">Profesional</label>
-      <select class="form-select" formControlName="profesionalId">
+      <select class="form-select" formControlName="profesionalId" (change)="cargarHorarios()">
         <option value="">Elegí un profesional</option>
         @for (p of profesionales(); track p.id){
           <option [value]="p.id">{{p.nombre}}</option>
@@ -18,25 +18,22 @@
 
     <div class="mb-3">
       <label class="form-label">Fecha</label>
-      <input type="date" class="form-control" formControlName="fecha">
+      <input type="date" class="form-control" formControlName="fecha" (change)="cargarHorarios()">
       @if (fecha.invalid && fecha.touched) {
         <div class="text-danger small">Elegí una fecha.</div>
       }
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Hora de inicio</label>
-      <input type="time" class="form-control" formControlName="horaInicio">
+      <label class="form-label">Horarios</label>
+      <select class="form-select" formControlName="horaInicio">
+        <option value="">Elegí un horario</option>
+          @for (h of horariosLibres(); track h) {
+            <option [value]="h">{{ h }}</option>
+          }
+      </select>
       @if (horaInicio.invalid && horaInicio.touched) {
         <div class="text-danger small">Elegí la hora de inicio.</div>
-      }
-    </div>
-
-    <div class="mb-3">
-      <label class="form-label">Hora de fin</label>
-      <input type="time" class="form-control" formControlName="horaFin">
-      @if (horaFin.invalid && horaFin.touched) {
-        <div class="text-danger small">Elegí la hora de fin.</div>
       }
     </div>
 

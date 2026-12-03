@@ -12,5 +12,8 @@ export class ProfesionalService {
   listar() {
     return this.http.get<Profesional[]>(this.url);
 }
-}
 
+  disponibilidad(id: number, fecha: string) {
+    return this.http.get<string[]>(`${this.url}${id}/disponibilidad/?fecha=${fecha}`);
+  }
+}

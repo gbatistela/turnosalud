@@ -12,6 +12,7 @@ from .models import Turno
 from .serializers import RegistroSerializer , LoginSerializer, TurnoSerializer, EspecialidadSerializer, ProfesionalSerializer
 from .serializers import User
 from django.contrib.auth import authenticate
+from datetime import datetime, date, timedelta
 
 
 
@@ -111,3 +112,33 @@ class UsuarioDetail(APIView):
         usuario.save()
         return Response(datos_usuario(usuario),status=status.HTTP_200_OK)
         
+
+class Disponibilidad(APIView):
+    def get(self, request,pk):
+        profesional = get_object_or_404(Profesional,pk=pk)
+
+        fecha = request.query_params.get('fecha')
+        if not fecha:
+            return Response({'detail': 'Falta la fecha'}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            datetime.strptime(fecha, '%Y-%m-%d')
+        except ValueError:
+            return Response({'detail': 'Fecha inválida, use AAAA-MM-DD'}, status=status.HTTP_400_BAD_REQUEST)
+
+        ocupadas = list(
+            Turno.objects.filter(profesional=profesional, fecha=fecha)
+            .exclude(estado='cancelado')
+            .values_list('hora_inicio', flat=True)
+        )
+
+        libres= []
+        hora = datetime.combine(date.today(), profesional.atencion_desde)
+        limite = datetime.combine(date.today(), profesional.atencion_hasta)
+
+        while hora + timedelta(hours=1) <= limite:
+            if hora.time() not in ocupadas:
+                libres.append(hora.strftime('%H:%M'))
+            hora += timedelta(hours=1)
+
+        return Response(libres, status=status.HTTP_200_OK)
