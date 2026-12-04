@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict JcqDnn2ele6dxkCvaTNXoiyrz6GE1jTz6UMUEqs3QUuYrAeGOox9LiCGpZgGBSV
+\restrict lVhC90HC59fHPEW6ec2DQcXNW0ROCZO4eLZjuDYaVdhIVYTEcgyErUTcNBPutqg
 
 -- Dumped from database version 17.12
 -- Dumped by pg_dump version 17.12
@@ -425,6 +425,7 @@ INSERT INTO public.auth_user VALUES (8, 'pbkdf2_sha256$1000000$b3U1WmlXOO831WVDv
 INSERT INTO public.auth_user VALUES (9, 'pbkdf2_sha256$1000000$vweozNnR7QqlfbZyCijPK3$HJG3s7UPgNjWGp36ltcFpul73lmVKR3CnRAjIA3lVyo=', NULL, false, 'franbatiste@gmail.com', 'Francisco', '', 'franbatiste@gmail.com', false, true, '2026-11-30 11:43:08.736137-03');
 INSERT INTO public.auth_user VALUES (2, 'pbkdf2_sha256$1000000$EPAn03weScWnUim83MzGWQ$/shYaKGhW+u82X8l/z+/owQW/lrnjHGAQBLKQLN7XWk=', NULL, false, 'lucia.fernandez', 'Lucía', 'Fernández', 'lucia.fernandez@mail.com', false, true, '2026-11-25 12:54:09.934263-03');
 INSERT INTO public.auth_user VALUES (10, 'pbkdf2_sha256$1000000$98d2hSSu0XCWe4OFjqaY72$WBRJBiv0Gnd0FW5+IyKmgGjpRhbqZI21+jKIG+FDvQY=', NULL, false, 'emaporta@gmail.com', 'emanuel porta', '', 'emaporta@gmail.com', false, true, '2026-11-30 13:36:29.813845-03');
+INSERT INTO public.auth_user VALUES (12, 'pbkdf2_sha256$1000000$Nl4qT9qXIX7oyKZ7g0lKFh$YoOCxnbH0WgqYthIbPdrz/r+vojhXEgBf9afa1TLLps=', NULL, false, 'admin@turnosalud.com', 'administrador', '', 'admin@turnosalud.com', true, true, '2026-12-04 13:07:04.060636-03');
 
 
 --
@@ -520,8 +521,8 @@ INSERT INTO public.turnos_turno VALUES (3, '2026-11-27', '14:47:10', 'pendiente'
 INSERT INTO public.turnos_turno VALUES (4, '2026-12-01', '09:00:00', 'pendiente', 9, 5, '10:00:00', 'Quiero un turno para una de mis rodillas');
 INSERT INTO public.turnos_turno VALUES (5, '2026-12-03', '15:30:00', 'pendiente', 1, 1, '16:30:00', 'Quiero mejorar mi alimentacion');
 INSERT INTO public.turnos_turno VALUES (6, '2026-12-01', '10:00:00', 'pendiente', 1, 1, '11:00:00', 'Quiero un turno');
-INSERT INTO public.turnos_turno VALUES (7, '2026-12-03', '10:01:00', 'pendiente', 1, 1, '11:01:00', 'Quiero hacer una dieta para adelgazar');
 INSERT INTO public.turnos_turno VALUES (8, '2026-12-03', '10:00:00', 'pendiente', 1, 1, '11:00:00', 'Quiero comer mejor en mi dia a dia');
+INSERT INTO public.turnos_turno VALUES (7, '2026-12-03', '10:01:00', 'cancelado', 1, 1, '11:01:00', 'Quiero hacer una dieta para adelgazar');
 
 
 --
@@ -556,7 +557,7 @@ SELECT pg_catalog.setval('public.auth_user_groups_id_seq', 1, false);
 -- Name: auth_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.auth_user_id_seq', 11, true);
+SELECT pg_catalog.setval('public.auth_user_id_seq', 12, true);
 
 
 --
@@ -995,5 +996,5 @@ ALTER TABLE ONLY public.turnos_turno
 -- PostgreSQL database dump complete
 --
 
-\unrestrict JcqDnn2ele6dxkCvaTNXoiyrz6GE1jTz6UMUEqs3QUuYrAeGOox9LiCGpZgGBSV
+\unrestrict lVhC90HC59fHPEW6ec2DQcXNW0ROCZO4eLZjuDYaVdhIVYTEcgyErUTcNBPutqg
 
