@@ -47,3 +47,8 @@ backend/venv/
 __pycache__/
 *.pyc
 .env
+
+# Angular dentro de frontend/
+**/node_modules/
+**/.angular/
+**/dist/
