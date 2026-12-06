@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject , signal} from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth';
 import { Router } from '@angular/router';
@@ -13,6 +13,7 @@ export class Login {
 
   private auth = inject(AuthService);
   private router = inject(Router);
+  mensajeError = signal('');
 
   formulario = new FormGroup({
     email: new FormControl('', [Validators.required, Validators.email]),
@@ -24,6 +25,7 @@ export class Login {
 
   enviar() {
 
+    this.mensajeError.set('');
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
       return;
@@ -37,7 +39,7 @@ export class Login {
         this.router.navigate([usuario.rol === 'admin' ? '/admin' : '/paciente']);
       },
       error: () => {
-        console.log('Credenciales incorrectas');
+        this.mensajeError.set('Credenciales incorrectas');
       }
     });
 
