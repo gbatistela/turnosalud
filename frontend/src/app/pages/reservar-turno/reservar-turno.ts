@@ -21,6 +21,7 @@ export class ReservarTurno implements OnInit {
 
   profesionales = signal<Profesional[]>([]);
   horariosLibres = signal<string[]>([]);
+  mensajeError = signal('');
 
 
 
@@ -51,6 +52,8 @@ export class ReservarTurno implements OnInit {
     get motivo() { return this.formulario.controls.motivo; }
 
     enviar() {
+
+      this.mensajeError.set('');
       if (this.formulario.invalid) {
         this.formulario.markAllAsTouched();
         return;
@@ -67,7 +70,11 @@ export class ReservarTurno implements OnInit {
         motivo: motivo!,
       }).subscribe({ 
         next: () => this.router.navigate(['/paciente']),
-        error: (err) => console.log(err.error),
+        error: (err) => {
+          const detalle = err.error?.non_field_errors?.[0];
+          this.mensajeError.set(detalle ?? 'No se pudo reservar el turno. Revisá los datos.');
+          this.cargarHorarios();
+        },
       });
     }
 
