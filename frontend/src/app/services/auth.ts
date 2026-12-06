@@ -1,12 +1,13 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Usuario } from '../models/usuario';
+import { API_URL } from '../config';
 
 
 @Injectable({ providedIn: 'root',})
 export class AuthService {
   private http = inject(HttpClient);
-  private url = 'http://127.0.0.1:8000/api/v1/';
+  private url = API_URL;
   
   usuarioActual = signal<Usuario | null>(this.leerSesion());
 

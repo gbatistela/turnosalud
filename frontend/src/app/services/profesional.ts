@@ -1,13 +1,14 @@
 import { Injectable , inject} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Profesional } from '../models/profesionales';
+import { API_URL } from '../config';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ProfesionalService {
   private http = inject(HttpClient);
-  private url = 'http://127.0.0.1:8000/api/v1/profesionales/';
+  private url = API_URL + 'profesionales/';
   
   listar() {
     return this.http.get<Profesional[]>(this.url);
