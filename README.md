@@ -104,8 +104,8 @@ Abrir `maqueta/index.html` en el navegador. No necesita instalación.
 
 | Rol | Email | Contraseña |
 |---|---|---|
-| Administrador | `<admin@turnosalud.com>` | `<admin1234>` |
-| Usuario | `<emaporta@gmail.com>` | `<emaporta>` |
+| Administrador | `admin@turnosalud.com` | `admin1234` |
+| Usuario | `emaporta@gmail.com` | `emaporta` |
 
 Son cuentas de prueba creadas solo para este proyecto.
 
