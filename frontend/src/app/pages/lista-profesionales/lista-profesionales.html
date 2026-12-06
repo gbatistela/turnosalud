@@ -1,11 +1,15 @@
 <section class="container py-5">
   <h2 class="mb-4">Nuestros profesionales</h2>
+  @if (mensajeError()) {
+    <div class="alert alert-danger" role="alert">{{ mensajeError() }}</div>
+  }
   <div class="row row-cols-1 row-cols-md-3 g-4">
     @for (p of profesionales(); track p.id) {
       <div class="col">
         <div class="card h-100">
           <div class="card-body">
             <h5 class="card-title">{{ p.nombre }}</h5>
+            <p class="fw-semibold mb-1">{{ nombreEspecialidad(p.especialidad_id) }}</p>
             <p class="card-text">{{ p.consultorio }}</p>
           </div>
         </div>

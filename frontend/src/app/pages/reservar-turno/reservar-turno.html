@@ -8,7 +8,7 @@
       <select class="form-select" formControlName="profesionalId" (change)="cargarHorarios()">
         <option value="">Elegí un profesional</option>
         @for (p of profesionales(); track p.id){
-          <option [value]="p.id">{{p.nombre}}</option>
+          <option [value]="p.id">{{p.nombre}} · {{ nombreEspecialidad(p.especialidad_id) }}</option>
         }
       </select>
       @if (profesionalId.invalid && profesionalId.touched) {
@@ -18,7 +18,7 @@
 
     <div class="mb-3">
       <label class="form-label">Fecha</label>
-      <input type="date" class="form-control" formControlName="fecha" (change)="cargarHorarios()">
+      <input type="date" class="form-control" formControlName="fecha" [min]="hoy" (change)="cargarHorarios()">
       @if (fecha.invalid && fecha.touched) {
         <div class="text-danger small">Elegí una fecha.</div>
       }

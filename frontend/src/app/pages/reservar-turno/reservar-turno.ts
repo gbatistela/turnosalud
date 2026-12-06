@@ -5,6 +5,8 @@ import { TurnoService } from '../../services/turno';
 import { AuthService } from '../../services/auth';
 import { ProfesionalService } from '../../services/profesional';
 import { Profesional } from '../../models/profesionales';
+import { EspecialidadService } from '../../services/especialidad';
+import { Especialidad } from '../../models/especialidad';
 
 @Component({
   selector: 'app-reservar-turno',
@@ -18,8 +20,11 @@ export class ReservarTurno implements OnInit {
   private router = inject(Router);
   private auth = inject(AuthService);
   private profesionalService = inject(ProfesionalService);
+  private especialidadService = inject(EspecialidadService);
 
   profesionales = signal<Profesional[]>([]);
+  especialidades = signal<Especialidad[]>([]);
+  hoy = new Date().toLocaleDateString('en-CA');
   horariosLibres = signal<string[]>([]);
   mensajeError = signal('');
 
@@ -27,6 +32,11 @@ export class ReservarTurno implements OnInit {
 
   ngOnInit() {
     this.profesionalService.listar().subscribe(lista => this.profesionales.set(lista));
+    this.especialidadService.listar().subscribe(lista => this.especialidades.set(lista));
+  }
+
+  nombreEspecialidad(id: number): string {
+    return this.especialidades().find(e => e.id === id)?.nombre ?? '';
   }
 
   cargarHorarios() {
@@ -71,6 +81,10 @@ export class ReservarTurno implements OnInit {
       }).subscribe({ 
         next: () => this.router.navigate(['/paciente']),
         error: (err) => {
+          if (err.status === 0) {
+            this.mensajeError.set('No hay conexión con el servidor. Intentá de nuevo en unos minutos.');
+            return;
+          }
           const detalle = err.error?.non_field_errors?.[0];
           this.mensajeError.set(detalle ?? 'No se pudo reservar el turno. Revisá los datos.');
           this.cargarHorarios();
