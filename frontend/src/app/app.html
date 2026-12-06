@@ -10,6 +10,8 @@
 
   <div class="navbar-nav ms-auto align-items-center">
     @if (auth.usuarioActual()){
+    <a class="nav-link enlace-panel me-3"
+       [routerLink]="auth.usuarioActual()!.rol === 'admin' ? '/admin' : '/paciente'">{{ auth.usuarioActual()!.rol === 'admin' ? 'Mi panel' : 'Mis turnos' }}</a>
     <span class="navbar-text me-3">{{ auth.usuarioActual()!.email }}</span>
     <button class="btn btn-outline-primary btn-sm" (click)="salir()">Salir</button> 
     } @else {

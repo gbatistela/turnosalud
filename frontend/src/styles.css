@@ -290,3 +290,13 @@ footer.pie li { margin-bottom: 0.4rem; }
   --bs-nav-link-color: var(--marca);
   --bs-nav-link-hover-color: var(--marca-osc);
 }
+
+.enlace-panel {
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom: 2px solid var(--acento);
+  padding: 0.25rem 0.1rem;
+}
+.enlace-panel:hover, .enlace-panel:focus-visible {
+  color: var(--acento);
+}
