@@ -246,6 +246,8 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 { color: var(--violeta); font-weight: 700; }
 .metrica .valor { font-size: 2rem; font-weight: 800; color: var(--violeta); margin: 0; }
 .metrica.pendiente { border-top-color: #f0ad00; }
 .metrica.confirmado { border-top-color: #198754; }
+.metrica.cancelado { border-top-color: #dc3545; }
+.barra-marca { background-color: var(--marca); }
 .metrica.pacientes { border-top-color: var(--violeta); }
 .tabla-marca thead { background-color: var(--violeta); color: #ffffff; }
 .tabla-marca thead th { background-color: var(--violeta); color: #ffffff; font-weight: 600; }
