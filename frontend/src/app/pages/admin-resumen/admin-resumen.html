@@ -1,0 +1,28 @@
+<h2 class="h4 mb-3">Métricas</h2>
+
+<div class="row row-cols-2 row-cols-md-4 g-3">
+  <div class="col">
+    <div class="card metrica"><div class="card-body">
+      <p class="valor">{{ totalTurnos() }}</p>
+      <p class="mb-0 text-suave">Turnos totales</p>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="card metrica pendiente"><div class="card-body">
+      <p class="valor">{{ turnosPendientes() }}</p>
+      <p class="mb-0 text-suave">Turnos pendientes</p>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="card metrica confirmado"><div class="card-body">
+      <p class="valor">{{ turnosConfirmados() }}</p>
+      <p class="mb-0 text-suave">Turnos confirmados</p>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="card metrica pacientes"><div class="card-body">
+      <p class="valor">{{ totalPacientes() }}</p>
+      <p class="mb-0 text-suave">Pacientes</p>
+    </div></div>
+  </div>
+</div>

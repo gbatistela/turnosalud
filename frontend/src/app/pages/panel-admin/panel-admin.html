@@ -1,95 +1,22 @@
-<section class="container my-5">
-  <div class="row mb-4">
-    <div class="col-md-3">
-      <div class="card text-center">
-        <div class="card-body">
-          <h3>{{ totalTurnos() }}</h3>
-          <p class="mb-0">Turnos totales</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card text-center">
-        <div class="card-body">
-          <h3>{{ turnosPendientes() }}</h3>
-          <p class="mb-0">Turnos Pendientes</p>
-        </div>
-      </div>
-    </div>
-        <div class="col-md-3">
-      <div class="card text-center">
-        <div class="card-body">
-          <h3>{{ turnosConfirmados() }}</h3>
-          <p class="mb-0">Turnos Confirmados</p>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-3">
-      <div class="card text-center">
-        <div class="card-body">
-          <h3>{{ totalPacientes() }}</h3>
-          <p class="mb-0">Total Pacientes</p>
-        </div>
-      </div>
-    </div>
-    
+<section class="encabezado">
+  <div class="container">
+    <h1>Panel de administración</h1>
+    <p>Métricas del sistema, gestión de turnos y asignación de roles.</p>
   </div>
-  <h2 class="mb-4">Todos los turnos</h2>
+</section>
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th>Paciente</th>
-        <th>Fecha</th>
-        <th>Horario</th>
-        <th>Profesional</th>
-        <th>Estado</th>
-        <th>Motivo</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (t of turnos(); track t.id) {
-        <tr>
-          <td>{{ nombreUsuario(t.paciente_id) }}</td>
-          <td>{{ t.fecha }}</td>
-          <td>{{ t.hora_inicio }} a {{ t.hora_fin }}</td>
-          <td>{{ nombreProfesional(t.profesional_id) }}</td>
-          <td>{{ t.estado }}</td>
-          <td>{{ t.motivo }}</td>
-          <td>
-          <button class="btn btn-success btn-sm me-1" (click)="cambiarEstado(t.id, 'confirmado')">Confirmar</button>
-          <button class="btn btn-danger btn-sm" (click)="cambiarEstado(t.id, 'cancelado')">Cancelar</button>
-        </td>
-        </tr>
-      } @empty {
-        <tr>
-          <td colspan="7" class="text-center">No hay turnos cargados.</td>
-        </tr>
-      }
-    </tbody>
-  </table>
-  
-  <h2 class="mb-4 mt-5">Usuarios</h2>
+<section class="container my-4">
+  <ul class="nav nav-pills mb-4">
+    <li class="nav-item">
+      <a class="nav-link" routerLink="resumen" routerLinkActive="active">Resumen</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="turnos" routerLinkActive="active">Turnos</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="usuarios" routerLinkActive="active">Usuarios y roles</a>
+    </li>
+  </ul>
 
-  <table class="table">
-    <thead>
-      <tr><th>Nombre</th><th>Email</th><th>Rol</th></tr>
-    </thead>
-    <tbody>
-      @for (u of usuarios(); track u.id) {
-        <tr>
-          <td>{{ u.nombre }}</td>
-          <td>{{ u.email }}</td>
-          <td>
-            <select class="form-select form-select-sm" (change)="cambiarRol(u.id, $any($event.target).value)">
-              <option value="user" [selected]="u.rol === 'user'">Usuario</option>
-              <option value="admin" [selected]="u.rol === 'admin'">Administrador</option>
-            </select>
-          </td>
-        </tr>
-      }
-    </tbody>
-  </table>
-    
+  <router-outlet />
 </section>

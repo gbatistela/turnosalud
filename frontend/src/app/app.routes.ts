@@ -11,6 +11,9 @@ import { Registro } from './pages/registro/registro';
 import { ReservarTurno } from './pages/reservar-turno/reservar-turno';
 import { sesionGuard } from './guards/sesion';
 import { adminGuard } from './guards/admin';
+import { AdminResumen } from './pages/admin-resumen/admin-resumen';
+import { AdminTurnos } from './pages/admin-turnos/admin-turnos';
+import { AdminUsuarios } from './pages/admin-usuarios/admin-usuarios';
 
 
 
@@ -24,6 +27,16 @@ export const routes: Routes = [
     { path: 'registro', component: Registro },
     { path: 'paciente', component: PanelPaciente, canActivate: [sesionGuard] },
     { path: 'reservar-turno', component: ReservarTurno, canActivate: [sesionGuard] },
-    { path: 'admin', component: PanelAdmin, canActivate: [sesionGuard,adminGuard] },
+    {
+        path: 'admin',
+        component: PanelAdmin,
+        canActivate: [sesionGuard, adminGuard],
+        children: [
+            { path: '', redirectTo: 'resumen', pathMatch: 'full' },
+            { path: 'resumen', component: AdminResumen },
+            { path: 'turnos', component: AdminTurnos },
+            { path: 'usuarios', component: AdminUsuarios },
+        ],
+    },
     { path: '**', component: NoEncontrado },
 ];

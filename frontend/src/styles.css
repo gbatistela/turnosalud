@@ -281,3 +281,10 @@ footer.pie li { margin-bottom: 0.4rem; }
   .turno-demo { margin: 2rem auto 0; }
   .seccion { padding: 3rem 0; }
 }
+
+/* ---------- Navegacion interna (rutas hijas del admin) ---------- */
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--marca);
+  --bs-nav-link-color: var(--marca);
+  --bs-nav-link-hover-color: var(--marca-osc);
+}
