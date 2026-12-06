@@ -26,6 +26,9 @@
             }
         </div>
 
+        @if (mensajeError()) {
+            <div class="alert alert-danger" role="alert">{{ mensajeError() }}</div>
+        }
         <button type="submit" class="btn btn-primary w-100">Registrarme</button>
 
     </form>

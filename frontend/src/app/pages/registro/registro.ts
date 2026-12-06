@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject , signal} from '@angular/core';
 import { FormGroup,FormControl,Validators,ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
@@ -14,6 +14,7 @@ export class Registro {
 
   private auth = inject(AuthService);
   private router = inject(Router);
+  mensajeError = signal('');
 
   formulario = new FormGroup({
     nombre: new FormControl('',[Validators.required,Validators.minLength(3)]),
@@ -27,6 +28,8 @@ export class Registro {
   get password() {return this.formulario.controls.password}
 
   enviar() {
+
+    this.mensajeError.set('');
     if (this.formulario.invalid) {
       this.formulario.markAllAsTouched();
       return;
@@ -38,9 +41,11 @@ export class Registro {
       nombre: nombre!,
       email: email!,
       password:password!,
-    }).subscribe(() => {
-      this.router.navigate(['/login']);
+    }).subscribe({
+    next: () => this.router.navigate(['/login']),
+    error: () => this.mensajeError.set('No se pudo crear la cuenta. Probá con otro email.'),
     });
+
   }
 
 
