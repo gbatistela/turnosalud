@@ -502,13 +502,15 @@ INSERT INTO public.turnos_especialidad VALUES (6, 'Podologo');
 -- Data for Name: turnos_profesional; Type: TABLE DATA; Schema: public; Owner: -
 --
 
-INSERT INTO public.turnos_profesional VALUES (2, 'Dra. Laura Gómez', 2, '', '', '09:00:00', '17:00:00');
-INSERT INTO public.turnos_profesional VALUES (6, 'Dr. Pablo Herrera', 4, 'Consultorio 2a', '10234', '09:00:00', '17:00:00');
-INSERT INTO public.turnos_profesional VALUES (7, 'Rodrigo Papaleo', 2, 'Consultorio 1a', '10235', '09:00:00', '17:00:00');
-INSERT INTO public.turnos_profesional VALUES (5, 'Dr. Andrés Castro', 3, 'Consultorio 1', '10236', '09:00:00', '17:00:00');
-INSERT INTO public.turnos_profesional VALUES (4, 'Dra. Sofía Ruiz', 3, 'Consultorio 3', '10225', '09:00:00', '17:00:00');
-INSERT INTO public.turnos_profesional VALUES (3, 'Dr. Martín Pérez', 2, 'Consultorio 3a', '10249', '09:00:00', '17:00:00');
-INSERT INTO public.turnos_profesional VALUES (1, 'Lic. Otto Krauss', 1, 'Consultorio 4', '10238', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (2, 'Dra. Laura Gómez', 2, 'Consultorio 2', '10226', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (6, 'Dr. Pablo Herrera', 4, 'Consultorio 6', '10234', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (7, 'Rodrigo Papaleo', 2, 'Consultorio 7', '10235', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (5, 'Dr. Andrés Castro', 3, 'Consultorio 5', '10236', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (4, 'Dra. Sofía Ruiz', 3, 'Consultorio 4', '10225', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (3, 'Dr. Martín Pérez', 2, 'Consultorio 3', '10249', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (1, 'Lic. Otto Krauss', 1, 'Consultorio 1', '10238', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (8, 'Dra. Camila Torres', 5, 'Consultorio 8', '10250', '09:00:00', '17:00:00');
+INSERT INTO public.turnos_profesional VALUES (9, 'Lic. Julián Medina', 6, 'Consultorio 9', '10251', '09:00:00', '17:00:00');
 
 
 --
@@ -599,7 +601,7 @@ SELECT pg_catalog.setval('public.turnos_especialidad_id_seq', 6, true);
 -- Name: turnos_profesional_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.turnos_profesional_id_seq', 7, true);
+SELECT pg_catalog.setval('public.turnos_profesional_id_seq', 9, true);
 
 
 --

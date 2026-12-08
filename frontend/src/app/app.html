@@ -1,10 +1,10 @@
-<nav class="navbar navbar-expand navbar-marca px-3">
-  <a class="navbar-brand" routerLink="/inicio">TurnoSalud</a>
+<nav class="navbar navbar-expand flex-wrap navbar-marca px-3" aria-label="Navegación principal">
+  <a class="navbar-brand" [routerLink]="'/inicio'">TurnoSalud</a>
   <div class="navbar-nav">
-    <a class="nav-link" routerLink="/inicio">Inicio</a>
-    <a class="nav-link" routerLink="/quienes-somos">Quiénes somos</a>
-    <a class="nav-link" routerLink="/profesionales">Profesionales</a>
-    <a class="nav-link" routerLink="/especialidades">Especialidades</a>
+    <a class="nav-link" [routerLink]="'/inicio'">Inicio</a>
+    <a class="nav-link" [routerLink]="'/quienes-somos'">Quiénes somos</a>
+    <a class="nav-link" [routerLink]="'/profesionales'">Profesionales</a>
+    <a class="nav-link" [routerLink]="'/especialidades'">Especialidades</a>
 
   </div>
 
@@ -15,8 +15,8 @@
     <span class="navbar-text me-3">{{ auth.usuarioActual()!.email }}</span>
     <button class="btn btn-outline-primary btn-sm" (click)="salir()">Salir</button> 
     } @else {
-      <a class="nav-link" routerLink="/login">Login</a>
-      <a class="nav-link" routerLink="/registro">Registrarse</a>
+      <a class="nav-link" [routerLink]="'/login'">Login</a>
+      <a class="nav-link" [routerLink]="'/registro'">Registrarse</a>
     
     }
     
@@ -24,4 +24,6 @@
     
   
 </nav>
-<router-outlet />
+<main>
+  <router-outlet />
+</main>

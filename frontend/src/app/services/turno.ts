@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Turno } from '../models/turno';
+import { API_URL } from '../config';
 
 @Injectable({
   providedIn: 'root',
@@ -8,7 +9,7 @@ import { Turno } from '../models/turno';
 export class TurnoService {
 
   private http = inject(HttpClient);
-  private url = 'http://127.0.0.1:8000/api/v1/turnos/';
+  private url = API_URL + 'turnos/';
 
   reservar(turno: Omit<Turno,'id' | 'hora_fin'>) {
     return this.http.post<Turno>(this.url,turno);

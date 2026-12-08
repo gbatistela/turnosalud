@@ -43,7 +43,9 @@ export class Registro {
       password:password!,
     }).subscribe({
     next: () => this.router.navigate(['/login']),
-    error: () => this.mensajeError.set('No se pudo crear la cuenta. Probá con otro email.'),
+    error: (err) => this.mensajeError.set(err.status === 0
+      ? 'No hay conexión con el servidor. Intentá de nuevo en unos minutos.'
+      : 'No se pudo crear la cuenta. Probá con otro email.'),
     });
 
   }

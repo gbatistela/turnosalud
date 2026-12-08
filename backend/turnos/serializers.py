@@ -39,6 +39,9 @@ class TurnoSerializer(serializers.ModelSerializer):
         fields = ['id', 'paciente_id', 'profesional_id', 'fecha', 'hora_inicio', 'hora_fin', 'motivo', 'estado']
 
     def validate(self,data):
+        if 'fecha' in data and data['fecha'] < date.today():
+            raise serializers.ValidationError('No se puede reservar un turno en una fecha pasada.')
+
         if 'hora_inicio' not in data or 'profesional' not in data:
             return data
 

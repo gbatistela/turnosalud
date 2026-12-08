@@ -38,8 +38,10 @@ export class Login {
         this.auth.guardarSesion(usuario);
         this.router.navigate([usuario.rol === 'admin' ? '/admin' : '/paciente']);
       },
-      error: () => {
-        this.mensajeError.set('Credenciales incorrectas');
+      error: (err) => {
+        this.mensajeError.set(err.status === 0
+          ? 'No hay conexión con el servidor. Intentá de nuevo en unos minutos.'
+          : 'Credenciales incorrectas');
       }
     });
 
