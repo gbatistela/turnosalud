@@ -1,11 +1,11 @@
 <section class="container my-5" style="max-width: 420px;">
-  <h2 class="mb-4">Reservar turno</h2>
+  <h1 class="h2 mb-4">Reservar turno</h1>
 
   <form [formGroup]="formulario" (ngSubmit)="enviar()">
 
     <div class="mb-3">
-      <label class="form-label">Profesional</label>
-      <select class="form-select" formControlName="profesionalId" (change)="cargarHorarios()">
+      <label class="form-label" for="profesionalId">Profesional</label>
+      <select class="form-select" id="profesionalId" [formControlName]="'profesionalId'" (change)="cargarHorarios()">
         <option value="">Elegí un profesional</option>
         @for (p of profesionales(); track p.id){
           <option [value]="p.id">{{p.nombre}} · {{ nombreEspecialidad(p.especialidad_id) }}</option>
@@ -17,16 +17,16 @@
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Fecha</label>
-      <input type="date" class="form-control" formControlName="fecha" [min]="hoy" (change)="cargarHorarios()">
+      <label class="form-label" for="fecha">Fecha</label>
+      <input type="date" class="form-control" id="fecha" [formControlName]="'fecha'" [min]="hoy" (change)="cargarHorarios()">
       @if (fecha.invalid && fecha.touched) {
         <div class="text-danger small">Elegí una fecha.</div>
       }
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Horarios</label>
-      <select class="form-select" formControlName="horaInicio">
+      <label class="form-label" for="horaInicio">Horarios</label>
+      <select class="form-select" id="horaInicio" [formControlName]="'horaInicio'">
         <option value="">Elegí un horario</option>
           @for (h of horariosLibres(); track h) {
             <option [value]="h">{{ h }}</option>
@@ -38,8 +38,8 @@
     </div>
 
     <div class="mb-3">
-      <label class="form-label">Motivo de la consulta</label>
-      <textarea class="form-control" rows="3" formControlName="motivo"></textarea>
+      <label class="form-label" for="motivo">Motivo de la consulta</label>
+      <textarea class="form-control" rows="3" id="motivo" [formControlName]="'motivo'"></textarea>
       @if (motivo.invalid && motivo.touched) {
         <div class="text-danger small">Contanos el motivo.</div>
       }
