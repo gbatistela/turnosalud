@@ -74,6 +74,20 @@ class TurnoSerializer(serializers.ModelSerializer):
         if ocupado.exists():
             raise serializers.ValidationError('Ese horario ya está ocupado.')
 
+        # Una misma persona no puede tener dos turnos que se pisen, aunque sean con distintos profesionales.
+        paciente = data.get('paciente', turno.paciente if turno else None)
+        if paciente is not None:
+            se_pisa = Turno.objects.filter(
+                paciente = paciente,
+                fecha = fecha,
+                hora_inicio__lt = fin.time(),
+                hora_fin__gt = hora_inicio,
+            ).exclude(estado='cancelado')
+            if turno:
+                se_pisa = se_pisa.exclude(pk=turno.pk)
+            if se_pisa.exists():
+                raise serializers.ValidationError('Ya tenés un turno en ese horario.')
+
         data['hora_fin'] = fin.time()
 
         return data

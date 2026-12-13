@@ -61,3 +61,24 @@ class ReprogramarTests(APITestCase):
         tid = self.crear(self.u, self.prof, self.f1, '10:00')
         self.client.patch(f'{self.url}{tid}/', {'estado': 'cancelado'}, format='json')
         self.crear(self.u2, self.prof, self.f1, '10:00')
+
+    def test_mismo_paciente_no_puede_tener_dos_turnos_a_la_misma_hora(self):
+        self.crear(self.u, self.prof, self.f1, '10:00')
+        r = self.client.post(self.url, {'paciente_id': self.u.id, 'profesional_id': self.prof2.id,
+            'fecha': self.f1.isoformat(), 'hora_inicio': '10:00', 'motivo': 'x'}, format='json')
+        self.assertEqual(r.status_code, 400)
+
+    def test_mismo_paciente_en_otro_horario_se_puede(self):
+        self.crear(self.u, self.prof, self.f1, '10:00')
+        self.crear(self.u, self.prof2, self.f1, '11:00')
+
+    def test_paciente_puede_pedir_si_el_otro_turno_esta_cancelado(self):
+        tid = self.crear(self.u, self.prof, self.f1, '10:00')
+        self.client.patch(f'{self.url}{tid}/', {'estado': 'cancelado'}, format='json')
+        self.crear(self.u, self.prof2, self.f1, '10:00')
+
+    def test_reprogramar_a_horario_donde_el_paciente_ya_tiene_otro_turno_da_400(self):
+        self.crear(self.u, self.prof2, self.f2, '11:00')
+        tid = self.crear(self.u, self.prof, self.f1, '10:00')
+        r = self.client.patch(f'{self.url}{tid}/', {'fecha': self.f2.isoformat(), 'hora_inicio': '11:00'}, format='json')
+        self.assertEqual(r.status_code, 400)
