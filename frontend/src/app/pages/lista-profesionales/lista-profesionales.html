@@ -1,19 +1,27 @@
-<section class="container py-5">
-  <h1 class="h2 mb-4">Nuestros profesionales</h1>
-  @if (mensajeError()) {
-    <div class="alert alert-danger" role="alert">{{ mensajeError() }}</div>
-  }
-  <div class="row row-cols-1 row-cols-md-3 g-4">
-    @for (p of profesionales(); track p.id) {
-      <div class="col">
-        <div class="card h-100">
-          <div class="card-body">
-            <h2 class="card-title h5">{{ p.nombre }}</h2>
-            <p class="fw-semibold mb-1">{{ nombreEspecialidad(p.especialidad_id) }}</p>
-            <p class="card-text">{{ p.consultorio }}</p>
-          </div>
-        </div>
-      </div>
+<section class="encabezado">
+  <div class="container">
+    <h1>Nuestros profesionales</h1>
+    <p>Equipo médico matriculado, con turnos de una hora.</p>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="container">
+    @if (mensajeError()) {
+      <div class="alert alert-danger" role="alert">{{ mensajeError() }}</div>
     }
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      @for (p of profesionales(); track p.id) {
+        <div class="col">
+          <article class="tarjeta p-4 text-center h-100">
+            <div class="avatar avatar-grande mx-auto mb-3" aria-hidden="true">{{ nombreEspecialidad(p.especialidad_id).slice(0, 2).toUpperCase() }}</div>
+            <h2 class="h5">{{ p.nombre }}</h2>
+            <p class="mb-1"><span class="badge text-bg-light border">{{ nombreEspecialidad(p.especialidad_id) }}</span></p>
+            <p class="text-suave small mb-3">{{ p.consultorio }}</p>
+            <a class="btn btn-outline-primary btn-sm" [routerLink]="'/reservar-turno'">Pedir turno</a>
+          </article>
+        </div>
+      }
+    </div>
   </div>
 </section>

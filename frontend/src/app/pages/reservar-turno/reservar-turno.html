@@ -1,5 +1,13 @@
-<section class="container my-5" style="max-width: 420px;">
-  <h1 class="h2 mb-4">Reservar turno</h1>
+<section class="encabezado">
+  <div class="container">
+    <h1>Reservar turno</h1>
+    <p>Elegí profesional, fecha y un horario libre. Cada turno dura una hora.</p>
+  </div>
+</section>
+
+<section class="seccion seccion-clara">
+  <div class="container">
+  <div class="caja-tabla mx-auto" style="max-width: 560px;">
 
   <form [formGroup]="formulario" (ngSubmit)="enviar()">
 
@@ -49,6 +57,8 @@
     @if (mensajeError()) {
       <div class="alert alert-danger" role="alert">{{ mensajeError() }}</div>
     }
-    <button type="submit" class="btn btn-primary w-100">Reservar</button>
+    <button type="submit" class="btn btn-primary w-100 py-2">Reservar</button>
   </form>
+  </div>
+  </div>
 </section>
