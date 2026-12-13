@@ -29,4 +29,9 @@ export class TurnoService {
     return this.http.patch<Turno>(`${this.url}${id}/`, { estado });
   }
 
+  // Reprogramar: cambia fecha y hora y vuelve a "pendiente" para que se confirme de nuevo.
+  reprogramar(id: number, fecha: string, hora_inicio: string) {
+    return this.http.patch<Turno>(`${this.url}${id}/`, { fecha, hora_inicio, estado: 'pendiente' });
+  }
+
 }
