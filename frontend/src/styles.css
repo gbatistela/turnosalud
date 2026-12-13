@@ -303,3 +303,15 @@ footer.pie li { margin-bottom: 0.4rem; }
 
 /* ---------- Estructura de la pagina: el pie siempre abajo ---------- */
 app-root { flex: 1; display: flex; flex-direction: column; }
+
+/* ---------- Tablas que en celular se muestran como tarjetas ---------- */
+@media (max-width: 767.98px) {
+  .tabla-cards thead { display: none; }
+  .tabla-cards, .tabla-cards tbody, .tabla-cards tr, .tabla-cards td { display: block; width: 100%; }
+  .tabla-cards tr { padding: 0.75rem 1rem; border-bottom: 1px solid #dee2e6; }
+  .tabla-cards td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 0; padding: 0.3rem 0; text-align: right; }
+  .tabla-cards td::before { content: attr(data-label); font-weight: 600; color: var(--violeta); text-align: left; }
+  .tabla-cards td[colspan] { display: block; text-align: left; }
+  .tabla-cards td[colspan]::before { content: none; }
+  .tabla-cards .celda-acciones { justify-content: flex-end; flex-wrap: wrap; }
+}

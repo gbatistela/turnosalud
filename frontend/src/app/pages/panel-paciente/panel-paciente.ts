@@ -34,6 +34,17 @@ export class PanelPaciente implements OnInit{
       horaInicio: new FormControl('', [Validators.required]),
     });
 
+    fechaCorta(fecha: string): string {
+      const [anio, mes, dia] = fecha.split('-');
+      return `${dia}/${mes}/${anio}`;
+    }
+
+    claseEstado(estado: string): string {
+      if (estado === 'confirmado') return 'text-bg-success';
+      if (estado === 'cancelado') return 'text-bg-danger';
+      return 'text-bg-warning';
+    }
+
     cantidad(estado: string): number {
       return this.turnos().filter(t => t.estado === estado).length;
     }
