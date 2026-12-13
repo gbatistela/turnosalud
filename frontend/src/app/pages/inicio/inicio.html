@@ -1,0 +1,109 @@
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <span class="etiqueta">Turnos médicos online</span>
+        <h1>Tu salud, <span>a un turno</span> de distancia</h1>
+        <p class="lead text-suave mt-3">Elegí profesional, fecha y horario sin llamar por teléfono. Cada turno dura una hora y ves solo los horarios que están libres.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-primary btn-lg px-4" [routerLink]="'/reservar-turno'">Pedir turno</a>
+          <a class="btn btn-outline-primary btn-lg px-4" [routerLink]="'/profesionales'">Ver profesionales</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="turno-demo" role="group" aria-label="Ejemplo de turno reservado">
+          <p class="text-suave small mb-3">Ejemplo de turno reservado</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="avatar avatar-marca" aria-hidden="true">DE</div>
+            <div>
+              <p class="fw-bold mb-0">Dra. Ejemplo</p>
+              <p class="text-suave small mb-0">Cardiología &middot; Consultorio 3</p>
+            </div>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between">
+            <div><p class="small text-suave mb-0">Fecha</p><p class="fw-semibold mb-0">Jueves 10 de dic.</p></div>
+            <div><p class="small text-suave mb-0">Horario</p><p class="fw-semibold mb-0">10:00 a 11:00</p></div>
+          </div>
+          <p class="mt-3 mb-0"><span class="badge bg-success">Confirmado</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="franja" aria-label="TurnoSalud en números">
+  <div class="container">
+    <div class="row row-cols-2 row-cols-md-4 g-3 text-center">
+      <div class="col"><p class="numero">{{ especialidades().length }}</p><p class="detalle">Especialidades</p></div>
+      <div class="col"><p class="numero">{{ profesionales().length }}</p><p class="detalle">Profesionales</p></div>
+      <div class="col"><p class="numero">1 hora</p><p class="detalle">Duración de cada turno</p></div>
+      <div class="col"><p class="numero">24/7</p><p class="detalle">Reservas online</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="container">
+    <div class="titulo-seccion">
+      <h2>Cómo reservar tu turno</h2>
+      <p>Tres pasos y listo, desde tu celular o tu computadora.</p>
+    </div>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <div class="col"><article class="tarjeta p-4">
+        <div class="paso" aria-hidden="true">1</div>
+        <h3 class="h5">Creá tu cuenta</h3>
+        <p class="text-suave mb-0">Registrate con tu email y una contraseña. Es gratis y lleva un minuto.</p>
+      </article></div>
+      <div class="col"><article class="tarjeta p-4">
+        <div class="paso" aria-hidden="true">2</div>
+        <h3 class="h5">Elegí profesional y horario</h3>
+        <p class="text-suave mb-0">Seleccioná especialista y fecha. Te mostramos solo los horarios libres.</p>
+      </article></div>
+      <div class="col"><article class="tarjeta p-4">
+        <div class="paso" aria-hidden="true">3</div>
+        <h3 class="h5">Recibí tu turno</h3>
+        <p class="text-suave mb-0">Lo ves en tu panel con su estado. Podés seguirlo, reprogramarlo o cancelarlo.</p>
+      </article></div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion-clara">
+  <div class="container">
+    <div class="titulo-seccion">
+      <h2>Nuestras especialidades</h2>
+      <p>Atención médica con profesionales matriculados.</p>
+    </div>
+    @if (mensajeError()) {
+      <div class="alert alert-danger" role="alert">{{ mensajeError() }}</div>
+    }
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      @for (e of especialidades(); track e.id) {
+        <div class="col">
+          <article class="tarjeta p-4">
+            <div class="icono" aria-hidden="true">{{ iniciales(e.nombre) }}</div>
+            <h3 class="h5">{{ e.nombre }}</h3>
+            <p class="text-suave mb-0">
+              @if (cantidadProfesionales(e.id) === 1) {
+                1 profesional disponible
+              } @else {
+                {{ cantidadProfesionales(e.id) }} profesionales disponibles
+              }
+            </p>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h2 class="h3 mb-1">¿Necesitás un turno esta semana?</h2>
+      <p class="mb-0">Reservalo ahora y seguilo desde tu panel.</p>
+    </div>
+    <a class="btn btn-claro btn-lg px-4" [routerLink]="'/reservar-turno'">Reservar ahora</a>
+  </div>
+</section>

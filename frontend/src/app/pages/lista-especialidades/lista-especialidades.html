@@ -1,0 +1,21 @@
+<section class="encabezado">
+  <div class="container">
+    <h1>Nuestras especialidades</h1>
+    <p>Atención médica con profesionales matriculados.</p>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="container">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+      @for (e of especialidades(); track e.id) {
+        <div class="col">
+          <article class="tarjeta p-4 h-100">
+            <div class="icono" aria-hidden="true">{{ e.nombre.slice(0, 2).toUpperCase() }}</div>
+            <h2 class="h5 mb-0">{{ e.nombre }}</h2>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+</section>

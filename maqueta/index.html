@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TurnoSalud: reservá tu turno médico online con profesionales de distintas especialidades. Maqueta estática.">
+  <title>Reservá tu turno médico online | TurnoSalud</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="barra-info">
+      <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>Lunes a viernes de 8:00 a 17:00</span>
+        <span>Tel. <a href="tel:+5435100000000">(351) 000-0000</a> &middot; <a href="mailto:contacto@turnosalud.com">contacto@turnosalud.com</a></span>
+      </div>
+    </div>
+    <nav class="navbar navbar-expand navbar-marca flex-wrap" aria-label="Navegación principal">
+      <div class="container flex-wrap">
+        <a class="navbar-brand" href="index.html">
+          <svg class="logo" viewBox="0 0 40 40" role="img" aria-label="Logo de TurnoSalud" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="20" fill="#0a7f70"/>
+          <rect x="17" y="8" width="6" height="24" rx="2" fill="#ffffff"/>
+          <rect x="8" y="17" width="24" height="6" rx="2" fill="#ffffff"/>
+        </svg>
+          TurnoSalud
+        </a>
+        <ul class="navbar-nav flex-wrap"><li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Inicio</a></li><li class="nav-item"><a class="nav-link" href="profesionales.html">Profesionales</a></li><li class="nav-item"><a class="nav-link" href="quienes-somos.html">Quiénes somos</a></li></ul>
+        <ul class="navbar-nav ms-auto flex-wrap align-items-center"><li class="nav-item"><a class="nav-link" href="login.html">Iniciar sesión</a></li><li class="nav-item ms-lg-2"><a class="btn btn-primary btn-sm px-3" href="registro.html">Registrarse</a></li></ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <span class="etiqueta">Turnos médicos online</span>
+            <h1>Tu salud, <span>a un turno</span> de distancia</h1>
+            <p class="lead text-suave mt-3">Elegí profesional, fecha y horario sin llamar por teléfono. Cada turno dura una hora y ves solo los horarios que están libres.</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a class="btn btn-primary btn-lg px-4" href="reservar-turno.html">Pedir turno</a>
+              <a class="btn btn-outline-primary btn-lg px-4" href="profesionales.html">Ver profesionales</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="turno-demo" aria-label="Ejemplo de turno reservado">
+              <p class="text-suave small mb-3">Ejemplo de turno reservado</p>
+              <div class="d-flex align-items-center gap-3">
+                <div class="avatar avatar-marca" aria-hidden="true">DE</div>
+                <div>
+                  <p class="fw-bold mb-0">Dra. Ejemplo</p>
+                  <p class="text-suave small mb-0">Cardiología &middot; Consultorio 3</p>
+                </div>
+              </div>
+              <hr>
+              <div class="d-flex justify-content-between">
+                <div><p class="small text-suave mb-0">Fecha</p><p class="fw-semibold mb-0">Jueves 10 de dic.</p></div>
+                <div><p class="small text-suave mb-0">Horario</p><p class="fw-semibold mb-0">10:00 a 11:00</p></div>
+              </div>
+              <p class="mt-3 mb-0"><span class="badge bg-success">Confirmado</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="franja" aria-label="TurnoSalud en números">
+      <div class="container">
+        <div class="row row-cols-2 row-cols-md-4 g-3 text-center">
+          <div class="col"><p class="numero">6</p><p class="detalle">Especialidades</p></div>
+          <div class="col"><p class="numero">30+</p><p class="detalle">Profesionales</p></div>
+          <div class="col"><p class="numero">1 hora</p><p class="detalle">Duración de cada turno</p></div>
+          <div class="col"><p class="numero">24/7</p><p class="detalle">Reservas online</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="titulo-seccion">
+          <h2>Cómo reservar tu turno</h2>
+          <p>Tres pasos y listo, desde tu celular o tu computadora.</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          <div class="col"><article class="tarjeta p-4">
+            <div class="paso" aria-hidden="true">1</div>
+            <h3 class="h5">Creá tu cuenta</h3>
+            <p class="text-suave mb-0">Registrate con tu email y una contraseña. Es gratis y lleva un minuto.</p>
+          </article></div>
+          <div class="col"><article class="tarjeta p-4">
+            <div class="paso" aria-hidden="true">2</div>
+            <h3 class="h5">Elegí profesional y horario</h3>
+            <p class="text-suave mb-0">Seleccioná especialista y fecha. Te mostramos solo los horarios libres.</p>
+          </article></div>
+          <div class="col"><article class="tarjeta p-4">
+            <div class="paso" aria-hidden="true">3</div>
+            <h3 class="h5">Recibí tu turno</h3>
+            <p class="text-suave mb-0">Lo ves en tu panel con su estado. Podés seguirlo hasta que se confirme.</p>
+          </article></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion seccion-clara">
+      <div class="container">
+        <div class="titulo-seccion">
+          <h2>Nuestras especialidades</h2>
+          <p>Atención médica para toda la familia, con profesionales matriculados.</p>
+        </div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <article class="tarjeta p-4">
+            <div class="icono" aria-hidden="true">CM</div>
+            <h3 class="h5">Clínica médica</h3>
+            <p class="text-suave mb-0">Controles de rutina, certificados y seguimiento general de tu salud.</p>
+          </article>
+        </div>
+        <div class="col">
+          <article class="tarjeta p-4">
+            <div class="icono" aria-hidden="true">PE</div>
+            <h3 class="h5">Pediatría</h3>
+            <p class="text-suave mb-0">Atención para bebés, niños y adolescentes con controles de crecimiento.</p>
+          </article>
+        </div>
+        <div class="col">
+          <article class="tarjeta p-4">
+            <div class="icono" aria-hidden="true">DE</div>
+            <h3 class="h5">Dermatología</h3>
+            <p class="text-suave mb-0">Revisión y cuidado de la piel, lunares y tratamientos.</p>
+          </article>
+        </div>
+        <div class="col">
+          <article class="tarjeta p-4">
+            <div class="icono" aria-hidden="true">CA</div>
+            <h3 class="h5">Cardiología</h3>
+            <p class="text-suave mb-0">Estudios y seguimiento del corazón y la presión arterial.</p>
+          </article>
+        </div>
+        <div class="col">
+          <article class="tarjeta p-4">
+            <div class="icono" aria-hidden="true">GI</div>
+            <h3 class="h5">Ginecología</h3>
+            <p class="text-suave mb-0">Controles, prevención y acompañamiento en cada etapa.</p>
+          </article>
+        </div>
+        <div class="col">
+          <article class="tarjeta p-4">
+            <div class="icono" aria-hidden="true">TR</div>
+            <h3 class="h5">Traumatología</h3>
+            <p class="text-suave mb-0">Lesiones, dolores articulares y rehabilitación.</p>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h2 class="h3 mb-1">¿Necesitás un turno esta semana?</h2>
+          <p class="mb-0">Reservalo ahora y recibí la confirmación en tu panel.</p>
+        </div>
+        <a class="btn btn-claro btn-lg px-4" href="reservar-turno.html">Reservar ahora</a>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <h2 class="h3 mb-3">Horarios de atención</h2>
+            <div class="caja-tabla">
+              <table class="table mb-0">
+                <caption class="visually-hidden">Horarios de atención de la clínica</caption>
+                <thead><tr><th scope="col">Día</th><th scope="col">Horario</th></tr></thead>
+                <tbody>
+                  <tr><td>Lunes a viernes</td><td>8:00 a 17:00</td></tr>
+                  <tr><td>Sábados</td><td>9:00 a 13:00</td></tr>
+                  <tr><td>Domingos y feriados</td><td>Cerrado</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h2 class="h3 mb-3">Contacto</h2>
+            <div class="caja-tabla">
+              <p class="mb-2"><strong>Dirección:</strong> Av. Ejemplo 1234, Córdoba</p>
+              <p class="mb-2"><strong>Teléfono:</strong> <a href="tel:+5435100000000">(351) 000-0000</a></p>
+              <p class="mb-0"><strong>Email:</strong> <a href="mailto:contacto@turnosalud.com">contacto@turnosalud.com</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie" id="contacto">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2>TurnoSalud</h2>
+          <p>Gestor de turnos médicos online. Elegí profesional, fecha y horario, y recibí tu turno de una hora confirmado.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h2>Navegación</h2>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="profesionales.html">Profesionales</a></li>
+            <li><a href="quienes-somos.html">Quiénes somos</a></li>
+            <li><a href="login.html">Iniciar sesión</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h2>Vistas de la maqueta</h2>
+          <ul>
+            <li><a href="paciente.html">Panel del paciente</a></li>
+            <li><a href="reservar-turno.html">Reservar turno</a></li>
+            <li><a href="admin.html">Panel de administración</a></li>
+            <li><a href="404.html">Página 404</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pie-legal mb-0">TurnoSalud &middot; Proyecto ABP &middot; Módulo Full Stack I &middot; ISPC 2026</p>
+    </div>
+  </footer>
+</body>
+</html>

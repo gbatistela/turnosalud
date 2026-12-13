@@ -1,0 +1,108 @@
+<h2 class="h4 mb-3">Métricas</h2>
+
+<div class="row row-cols-2 row-cols-md-3 g-3">
+  <div class="col">
+    <div class="card metrica"><div class="card-body">
+      <p class="valor">{{ totalTurnos() }}</p>
+      <p class="mb-0 text-suave">Turnos totales</p>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="card metrica pendiente"><div class="card-body">
+      <p class="valor">{{ turnosPendientes() }}</p>
+      <p class="mb-0 text-suave">Turnos pendientes</p>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="card metrica confirmado"><div class="card-body">
+      <p class="valor">{{ turnosConfirmados() }}</p>
+      <p class="mb-0 text-suave">Turnos confirmados</p>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="card metrica cancelado"><div class="card-body">
+      <p class="valor">{{ turnosCancelados() }}</p>
+      <p class="mb-0 text-suave">Turnos cancelados</p>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="card metrica cancelado"><div class="card-body">
+      <p class="valor">{{ tasaCancelacion() }}%</p>
+      <p class="mb-0 text-suave">Tasa de cancelación</p>
+    </div></div>
+  </div>
+  <div class="col">
+    <div class="card metrica pacientes"><div class="card-body">
+      <p class="valor">{{ totalPacientes() }}</p>
+      <p class="mb-0 text-suave">Pacientes</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3 mt-1">
+  <div class="col-12 col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h3 class="h5">Turnos por especialidad</h3>
+      <p class="text-suave small">No cuenta los turnos cancelados.</p>
+      @for (fila of turnosPorEspecialidad(); track fila.nombre) {
+        <div class="mb-3">
+          <div class="d-flex justify-content-between">
+            <span>{{ fila.nombre }}</span>
+            <strong>{{ fila.cantidad }}</strong>
+          </div>
+          <div class="progress" role="progressbar"
+               [attr.aria-label]="'Turnos de ' + fila.nombre"
+               [attr.aria-valuenow]="fila.cantidad" aria-valuemin="0"
+               [attr.aria-valuemax]="maxPorEspecialidad()">
+            <div class="progress-bar barra-marca"
+                 [style.width.%]="(fila.cantidad / maxPorEspecialidad()) * 100"></div>
+          </div>
+        </div>
+      } @empty {
+        <p class="mb-0 text-suave">Todavía no hay especialidades.</p>
+      }
+    </div></div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h3 class="h5">Profesional con más turnos</h3>
+      @if (profesionalTop(); as top) {
+        <p class="mb-0 fs-5">{{ top.nombre }} <span class="text-suave">({{ top.cantidad }} turnos)</span></p>
+      } @else {
+        <p class="mb-0 text-suave">Todavía no hay turnos.</p>
+      }
+    </div></div>
+  </div>
+</div>
+
+<div class="card mt-3"><div class="card-body">
+  <h3 class="h5">Próximos turnos</h3>
+  @if (proximosTurnos().length > 0) {
+    <div class="table-responsive">
+      <table class="table table-sm align-middle mb-0">
+        <caption class="visually-hidden">Próximos cinco turnos no cancelados</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Hora</th>
+            <th scope="col">Profesional</th>
+            <th scope="col">Paciente</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (t of proximosTurnos(); track t.id) {
+            <tr>
+              <td>{{ t.fecha }}</td>
+              <td>{{ t.hora_inicio }}</td>
+              <td>{{ nombreProfesional(t.profesional_id) }}</td>
+              <td>{{ nombreUsuario(t.paciente_id) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="mb-0 text-suave">No hay turnos próximos.</p>
+  }
+</div></div>

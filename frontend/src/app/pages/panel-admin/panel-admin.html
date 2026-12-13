@@ -1,0 +1,22 @@
+<section class="encabezado">
+  <div class="container">
+    <h1>Panel de administración</h1>
+    <p>Métricas del sistema, gestión de turnos y asignación de roles.</p>
+  </div>
+</section>
+
+<section class="container my-4">
+  <ul class="nav nav-pills mb-4">
+    <li class="nav-item">
+      <a class="nav-link" [routerLink]="'resumen'" [routerLinkActive]="'active'">Resumen</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [routerLink]="'turnos'" [routerLinkActive]="'active'">Turnos</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [routerLink]="'usuarios'" [routerLinkActive]="'active'">Usuarios y roles</a>
+    </li>
+  </ul>
+
+  <router-outlet />
+</section>

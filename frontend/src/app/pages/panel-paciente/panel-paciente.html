@@ -1,0 +1,109 @@
+<section class="encabezado">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h1>Mis turnos</h1>
+      <p>Acá ves el estado de todos tus turnos.</p>
+    </div>
+    <a [routerLink]="'/reservar-turno'" class="btn btn-claro btn-lg px-4">Reservar turno</a>
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="container">
+    <div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+      <div class="col"><div class="card metrica"><div class="card-body">
+        <p class="valor">{{ turnos().length }}</p><p class="mb-0 text-suave">Turnos en total</p>
+      </div></div></div>
+      <div class="col"><div class="card metrica pendiente"><div class="card-body">
+        <p class="valor">{{ cantidad('pendiente') }}</p><p class="mb-0 text-suave">Pendientes</p>
+      </div></div></div>
+      <div class="col"><div class="card metrica confirmado"><div class="card-body">
+        <p class="valor">{{ cantidad('confirmado') }}</p><p class="mb-0 text-suave">Confirmados</p>
+      </div></div></div>
+    </div>
+
+    @if (mensajeError() && !reprogramando()) {
+      <div class="alert alert-danger" role="alert">{{ mensajeError() }}</div>
+    }
+
+    <div class="caja-tabla">
+    <div class="table-responsive">
+    <table class="table tabla-marca align-middle mb-0">
+        <thead>
+            <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Horario</th>
+            <th scope="col">Profesional</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Motivo</th>
+            <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (t of turnos(); track t.id) {
+              <tr>
+                <td>{{ t.fecha }}</td>
+                <td>{{ t.hora_inicio }} a {{ t.hora_fin }}</td>
+                <td>{{ nombreProfesional(t.profesional_id) }}</td>
+                <td>{{ t.estado }}</td>
+                <td>{{ t.motivo }}</td>
+                <td>
+                  @if (puedeModificar(t)) {
+                    @if (confirmandoId() === t.id) {
+                      <span class="me-2">¿Cancelar este turno?</span>
+                      <button type="button" class="btn btn-danger btn-sm me-1" (click)="cancelar(t.id)">Sí, cancelar</button>
+                      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="confirmandoId.set(null)">No</button>
+                    } @else {
+                      <button type="button" class="btn btn-outline-primary btn-sm me-1" [attr.aria-label]="'Reprogramar el turno del ' + t.fecha" (click)="abrirReprogramar(t)">Reprogramar</button>
+                      <button type="button" class="btn btn-outline-danger btn-sm" [attr.aria-label]="'Cancelar el turno del ' + t.fecha" (click)="pedirCancelar(t.id)">Cancelar</button>
+                    }
+                  }
+                </td>
+              </tr>
+              @if (reprogramando()?.id === t.id) {
+                <tr>
+                  <td colspan="6" class="bg-light">
+                    <form [formGroup]="formulario" (ngSubmit)="guardarReprogramacion()" class="row g-3 align-items-end">
+                      <div class="col-12">
+                        <strong>Reprogramar turno con {{ nombreProfesional(t.profesional_id) }}</strong>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label for="fecha-nueva" class="form-label">Nueva fecha</label>
+                        <input id="fecha-nueva" type="date" class="form-control" [formControlName]="'fecha'" [min]="hoy" (change)="cargarHorarios()">
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label for="hora-nueva" class="form-label">Horario libre</label>
+                        <select id="hora-nueva" class="form-select" [formControlName]="'horaInicio'">
+                          <option value="">Elegí un horario</option>
+                          @for (h of horariosLibres(); track h) {
+                            <option [value]="h">{{ h }}</option>
+                          }
+                        </select>
+                        @if (sinHorarios()) {
+                          <div class="form-text">No hay horarios libres ese día. Probá con otra fecha.</div>
+                        }
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <button type="submit" class="btn btn-primary me-2">Guardar</button>
+                        <button type="button" class="btn btn-outline-secondary" (click)="cerrarReprogramar()">Cerrar</button>
+                      </div>
+                      @if (mensajeError()) {
+                        <div class="col-12">
+                          <div class="alert alert-danger mb-0" role="alert">{{ mensajeError() }}</div>
+                        </div>
+                      }
+                    </form>
+                  </td>
+                </tr>
+              }
+            } @empty {
+            <tr>
+                <td colspan="6" class="text-center">Todavía no tenés turnos.</td>
+            </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+    </div>
+  </div>
+</section>
