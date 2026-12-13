@@ -15,6 +15,7 @@ Pedir un turno médico suele requerir llamadas y esperas, y es fácil que se sup
 **Usuario (rol `user`)**
 - Reservar turnos: elige profesional y fecha, y el sistema ofrece los horarios libres.
 - Ver sus turnos y el estado de cada uno (pendiente, confirmado o cancelado).
+- Reprogramar un turno (elige otra fecha y un horario libre; el turno vuelve a quedar pendiente) o cancelarlo.
 
 **Administrador (rol `admin`)**
 - Panel con métricas (turnos totales, pendientes, confirmados y pacientes).
@@ -100,6 +101,15 @@ Abrir `http://localhost:4200`.
 
 Abrir `maqueta/index.html` en el navegador. No necesita instalación.
 
+## Tests
+
+```bash
+cd backend
+python manage.py test turnos
+```
+
+Cubren la reprogramación de turnos: horario libre, ocupado, fuera de horario, fecha pasada y cancelación.
+
 ## Usuarios de prueba
 
 | Rol | Email | Contraseña |
@@ -121,7 +131,7 @@ Base: `http://127.0.0.1:8000/api/v1/`
 | GET | `turnos/` | Lista de turnos (filtro opcional `?paciente_id=`) | 200 |
 | POST | `turnos/` | Reservar un turno | 201, 400 |
 | GET | `turnos/<id>/` | Detalle de un turno | 200, 404 |
-| PATCH | `turnos/<id>/` | Modificar campos de un turno (ej. estado) | 200, 400, 404 |
+| PATCH | `turnos/<id>/` | Modificar campos de un turno (estado, o fecha y hora al reprogramar) | 200, 400, 404 |
 | DELETE | `turnos/<id>/` | Eliminar un turno | 204, 404 |
 | POST | `registro/` | Crear una cuenta (rol `user`) | 201, 400 |
 | POST | `login/` | Iniciar sesión | 200, 400, 401 |
@@ -131,7 +141,7 @@ Base: `http://127.0.0.1:8000/api/v1/`
 ## Validaciones en los modelos y serializers
 
 - **Profesional:** matrícula única y con formato válido (entre 4 y 8 números).
-- **Turno:** duración de 1 hora, dentro del horario de atención del profesional y sin superposición con otro turno no cancelado.
+- **Turno:** duración de 1 hora, dentro del horario de atención del profesional y sin superposición con otro turno no cancelado. Al reprogramar se vuelven a validar las mismas reglas, sin contar el propio turno como ocupado.
 - **Usuario (registro):** email único y contraseña de al menos 8 caracteres.
 
 ## Flujo de trabajo con Git
