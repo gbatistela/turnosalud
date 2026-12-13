@@ -292,13 +292,13 @@ footer.pie li { margin-bottom: 0.4rem; }
 }
 
 .enlace-panel {
-  color: #ffffff;
+  color: var(--marca-osc);
   font-weight: 600;
   border-bottom: 2px solid var(--acento);
   padding: 0.25rem 0.1rem;
 }
 .enlace-panel:hover, .enlace-panel:focus-visible {
-  color: var(--acento);
+  color: var(--violeta);
 }
 
 /* ---------- Estructura de la pagina: el pie siempre abajo ---------- */
