@@ -11,6 +11,7 @@ import { AuthService } from './services/auth';
 export class App {
   protected readonly title = signal('turnosalud');
 
+  menuAbierto = signal(false);
   auth = inject(AuthService);
   private router = inject(Router);
 
