@@ -42,11 +42,19 @@ class TurnoSerializer(serializers.ModelSerializer):
         if 'fecha' in data and data['fecha'] < date.today():
             raise serializers.ValidationError('No se puede reservar un turno en una fecha pasada.')
 
-        if 'hora_inicio' not in data or 'profesional' not in data:
+        # Si solo cambia el estado (confirmar o cancelar), no hay horario que revisar.
+        if not any(campo in data for campo in ('fecha', 'hora_inicio', 'profesional')):
             return data
 
-        profesional = data['profesional']
-        inicio = datetime.combine(date.today(), data['hora_inicio'])
+        # Al reprogramar (PATCH) llegan solo los campos que cambian: el resto sale del turno actual.
+        turno = self.instance
+        profesional = data.get('profesional', turno.profesional if turno else None)
+        fecha = data.get('fecha', turno.fecha if turno else None)
+        hora_inicio = data.get('hora_inicio', turno.hora_inicio if turno else None)
+        if profesional is None or fecha is None or hora_inicio is None:
+            return data
+
+        inicio = datetime.combine(date.today(), hora_inicio)
         fin = inicio + timedelta(hours=1)
         desde = datetime.combine(date.today(),profesional.atencion_desde)
         hasta = datetime.combine(date.today(),profesional.atencion_hasta)
@@ -58,11 +66,12 @@ class TurnoSerializer(serializers.ModelSerializer):
 
         ocupado = Turno.objects.filter(
             profesional = profesional,
-            fecha = data['fecha'],
-            hora_inicio = data['hora_inicio'],
-        
-            ).exclude(estado='cancelado').exists()
-        if ocupado:
+            fecha = fecha,
+            hora_inicio = hora_inicio,
+        ).exclude(estado='cancelado')
+        if turno:
+            ocupado = ocupado.exclude(pk=turno.pk)  # el propio turno no cuenta como ocupado
+        if ocupado.exists():
             raise serializers.ValidationError('Ese horario ya está ocupado.')
 
         data['hora_fin'] = fin.time()
