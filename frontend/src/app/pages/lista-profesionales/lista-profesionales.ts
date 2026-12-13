@@ -1,4 +1,5 @@
 import { Component, inject , signal , OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { ProfesionalService } from '../../services/profesional';
 import { Profesional } from '../../models/profesionales';
 import { EspecialidadService } from '../../services/especialidad';
@@ -6,7 +7,7 @@ import { Especialidad } from '../../models/especialidad';
 
 @Component({
   selector: 'app-lista-profesionales',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './lista-profesionales.html',
   styleUrl: './lista-profesionales.css',
 })

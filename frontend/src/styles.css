@@ -300,3 +300,6 @@ footer.pie li { margin-bottom: 0.4rem; }
 .enlace-panel:hover, .enlace-panel:focus-visible {
   color: var(--acento);
 }
+
+/* ---------- Estructura de la pagina: el pie siempre abajo ---------- */
+app-root { flex: 1; display: flex; flex-direction: column; }
