@@ -34,6 +34,10 @@ export class PanelPaciente implements OnInit{
       horaInicio: new FormControl('', [Validators.required]),
     });
 
+    cantidad(estado: string): number {
+      return this.turnos().filter(t => t.estado === estado).length;
+    }
+
     ngOnInit() {
       this.cargarTurnos();
       this.profesionalService.listar().subscribe(lista => this.profesionales.set(lista));
