@@ -28,7 +28,7 @@
 
     <div class="caja-tabla">
     <div class="table-responsive">
-    <table class="table tabla-marca align-middle mb-0">
+    <table class="table tabla-marca tabla-cards align-middle mb-0">
         <thead>
             <tr>
             <th scope="col">Fecha</th>
@@ -42,12 +42,12 @@
         <tbody>
             @for (t of turnos(); track t.id) {
               <tr>
-                <td>{{ t.fecha }}</td>
-                <td>{{ t.hora_inicio }} a {{ t.hora_fin }}</td>
-                <td>{{ nombreProfesional(t.profesional_id) }}</td>
-                <td>{{ t.estado }}</td>
-                <td>{{ t.motivo }}</td>
-                <td>
+                <td data-label="Fecha">{{ fechaCorta(t.fecha) }}</td>
+                <td data-label="Horario">{{ t.hora_inicio.slice(0, 5) }} a {{ t.hora_fin.slice(0, 5) }}</td>
+                <td data-label="Profesional">{{ nombreProfesional(t.profesional_id) }}</td>
+                <td data-label="Estado"><span class="badge" [class]="'badge ' + claseEstado(t.estado)">{{ t.estado }}</span></td>
+                <td data-label="Motivo">{{ t.motivo }}</td>
+                <td data-label="Acciones" class="celda-acciones">
                   @if (puedeModificar(t)) {
                     @if (confirmandoId() === t.id) {
                       <span class="me-2">¿Cancelar este turno?</span>
